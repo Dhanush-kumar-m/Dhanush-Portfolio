@@ -2084,11 +2084,14 @@ window.sendMessage = function() {
                 "• <b>Systems & Version Control:</b> Git/GitHub, Linux, and computer networking.<br><br>" +
                 "He's always happy to expand his stack and adapt to new technologies. Is there a specific stack you're looking for?";
     } else if (msg.includes("project")) {
-        reply = "He's built some really interesting projects! 🚀 Here are three featured ones:<br><br>" +
-                "1. <b>Flood Monitoring & Alert System:</b> An IoT-powered setup that tracks water levels and sends instant alerts.<br>" +
+        reply = "He's built some really interesting projects! 🚀 Here are four featured ones:<br><br>" +
+                "1. <b>CareerBridge AI:</b> An AI-powered structured placement preparation platform with company tracks & analytics.<br>" +
                 "2. <b>OpsMind AI:</b> An intelligent SOP Search assistant built using RAG (Retrieval-Augmented Generation).<br>" +
-                "3. <b>AdVantage Gen AI:</b> A generator tool that creates complete marketing assets from a single prompt.<br><br>" +
-                "Which one of these would you like to hear more about? Just ask me (e.g. <i>'Tell me about OpsMind'</i>)!";
+                "3. <b>AdVantage Gen AI:</b> A generator tool that creates complete marketing assets from a single prompt.<br>" +
+                "4. <b>Flood Monitoring & Alert System:</b> An IoT-powered setup that tracks water levels and sends instant alerts.<br><br>" +
+                "Which one would you like to hear more about? Just ask me (e.g. <i>'Tell me about CareerBridge AI'</i>)!";
+    } else if (msg.includes("career") || msg.includes("bridge") || msg.includes("placement")) {
+        reply = "<b>CareerBridge AI</b> is an AI-powered placement preparation platform! 🎓 Dhanush built it with <b>Next.js</b>, <b>React</b>, <b>TypeScript</b>, and <b>Tailwind CSS</b>. It features company-specific preparation paths (TCS, Accenture, Amazon), round-by-round coverage (Aptitude, Coding, HR), dynamic placement readiness scoring, and AI mock interview practice. Check out the live demo here: <a href='https://career-bridge-ai-chi.vercel.app/' target='_blank' style='color:var(--primary);text-decoration:underline;'>career-bridge-ai-chi.vercel.app</a>!";
     } else if (msg.includes("opsmind")) {
         reply = "<b>OpsMind AI</b> is a really smart assistant! 🧠 Dhanush built it to solve the trouble of looking up details in long Standard Operating Procedure (SOP) files. He used a <b>RAG (Retrieval-Augmented Generation)</b> architecture. When a user asks a question, the backend retrieves relevant text chunks from the vector database and feeds them to an LLM to write a concise, context-aware answer. The UI is built in React and the backend is Python-based. It makes looking up corporate guidelines instant!";
     } else if (msg.includes("flood") || msg.includes("alert") || msg.includes("monitoring")) {
@@ -2103,9 +2106,12 @@ window.sendMessage = function() {
                 "He knows how to work in teams, write clean code, and tackle bugs under pressure!";
     } else if (msg.includes("certificate") || msg.includes("certification")) {
         reply = "He sure does! Dhanush holds several professional credentials to validate his skills. 📜 Notable ones include:<br><br>" +
+                "• <b>Java Full Stack Web Development:</b> Tap Academy course completion certification covering Core Java, Spring Boot, React, and MySQL.<br>" +
                 "• <b>AWS Cloud Foundations:</b> Understanding cloud models, networking, databases, EC2 instances, and serverless compute.<br>" +
                 "• <b>IoT & Web Development:</b> Practical training certificates in embedded system engineering and full-stack software development.<br><br>" +
-                "Feel free to click 'View Credentials' on any of his certificate cards on the main page!";
+                "Feel free to click 'View Certificate' on any of his certificate cards on the main page!";
+    } else if (msg.includes("tap") || msg.includes("tap academy")) {
+        reply = "Dhanush completed comprehensive professional training at <b>Tap Academy</b> in <b>Java Full Stack Web Development</b> (covering Core Java, Spring Boot, React, and MySQL)! 🎓 You can view his course completion certificate right in the Certifications section.";
     } else if (msg.includes("resume") || msg.includes("cv")) {
         reply = "Certainly! 📄 You can download Dhanush's complete resume by clicking the <b>Download Resume</b> button in the hero section at the top of the page. It's a clean PDF file with all his contact info, technical skill ratings, and full descriptions. Let me know if you have trouble finding it!";
     } else if (msg.includes("contact") || msg.includes("email") || msg.includes("reach") || msg.includes("phone")) {

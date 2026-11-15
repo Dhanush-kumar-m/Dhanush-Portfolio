@@ -66,6 +66,8 @@ An AI-driven branding and marketing platform that generates promotional copy, ca
 
 ## 📜 Certifications
 
+*   **Java Full Stack Web Development** | *Tap Academy*
+
 *   **AWS Cloud Foundations**
 *   **IoT Training & Implementation**
 *   **Full Stack Development Internships**
