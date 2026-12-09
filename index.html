@@ -3,45 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional Portfolio of Dhanush Kumar M - Software Engineer and Full Stack Developer. Discover projects, skills, and certifications.">
-    <title>Dhanush Kumar M | Software Engineer Portfolio</title>
-    
+    <meta name="description" content="Dhanush Kumar M — Software Engineer & Full Stack Developer (React, Next.js, Java, Spring Boot, Node.js, Generative AI). Open to Software Engineering roles.">
+    <title>Dhanush Kumar M | Software Engineer & Full Stack Developer</title>
+
     <!-- Stylesheets -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="dark">
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <!-- Custom Cursor elements -->
-    <div class="cursor-dot" data-cursor></div>
-    <div class="cursor-outline" data-cursor-outline></div>
-    
-    <!-- Mouse spotlight glow background -->
-    <div class="mouse-glow" id="mouseGlow"></div>
-    
-    <!-- Interactive Moving Particle Network -->
-    <canvas id="particleCanvas"></canvas>
+    <!-- Subtle Ambient Architectural Backdrop -->
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <div class="nav-container">
-            <a href="index.html" class="logo">Dhanushkumar</a>
-            
+            <a href="index.html" class="logo">
+                <span class="logo-mark">DK</span>
+                <span class="logo-text">Dhanush<span>.dev</span></span>
+            </a>
+
             <div class="nav-links" id="navLinks">
                 <a href="#about" class="nav-link">About</a>
                 <a href="#skills" class="nav-link">Skills</a>
                 <a href="#projects" class="nav-link">Projects</a>
                 <a href="#internships" class="nav-link">Experience</a>
-                <a href="#certificates" class="nav-link">Certificates</a>
+                <a href="#certificates" class="nav-link">Certifications</a>
                 <a href="contact.html" class="nav-link">Contact</a>
             </div>
 
             <div class="nav-actions">
-                <button id="themeBtn" aria-label="Toggle Theme">🌙</button>
-                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation Menu">
+                <a href="./Dhanush_Resume.pdf" target="_blank" class="nav-cta">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Resume</span>
+                </a>
+                <button id="themeBtn" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation Menu" aria-expanded="false">
                     <span class="bar"></span>
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -51,99 +59,215 @@
     </nav>
 
     <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-bg-shapes">
+    <header class="hero" id="top">
+        <div class="hero-bg-shapes" aria-hidden="true">
             <div class="shape shape-1"></div>
             <div class="shape shape-2"></div>
         </div>
-        <div class="hero-content reveal">
-            <div class="hero-badge">
-                <i class="fas fa-code"></i> Software Engineer • Full Stack Developer
+
+        <div class="hero-content">
+            <div class="hero-badges hero-anim" style="--anim-delay: 0.05s;">
+                <span class="availability-pill">
+                    <span class="pulse-dot"></span>
+                    Open to Software Engineer &amp; Full Stack Roles
+                </span>
+                <span class="location-pill">
+                    <i class="fas fa-map-marker-alt"></i> Bangalore, India
+                </span>
             </div>
-            <h1>Dhanush Kumar M</h1>
-            <h2 class="typing-container">I'm a <span id="typing"></span><span class="typed-cursor">|</span></h2>
-            <p>
-                Computer Science Engineer passionate about building modern web applications,
-                AI-powered solutions, and scalable software products.
+
+            <h1 class="hero-title hero-anim" style="--anim-delay: 0.14s;">
+                <span class="title-line">Dhanush Kumar M</span>
+            </h1>
+
+            <h2 class="typing-container hero-anim" style="--anim-delay: 0.24s;">
+                <span class="role-prefix">Building production-ready systems as a</span>
+                <span class="role-highlight">
+                    <span id="typing">Software Engineer</span><span class="typed-cursor">|</span>
+                </span>
+            </h2>
+
+            <p class="hero-subtitle hero-anim" style="--anim-delay: 0.34s;">
+                Computer Science &amp; Engineering graduate (B.E., 7.6 CGPA) specializing in
+                <strong>React / Next.js</strong>, <strong>Java &amp; Spring Boot</strong>,
+                <strong>Node.js</strong>, and <strong>Generative AI (RAG)</strong> architectures.
+                Ready to ship clean, scalable software from day one.
             </p>
-            <div class="hero-buttons">
-                <a href="./Dhanush_Resume.pdf" target="_blank" class="btn">
-                    <i class="fas fa-file-download"></i> Download Resume
+
+            <div class="hero-buttons hero-anim" style="--anim-delay: 0.44s;">
+                <a href="./Dhanush_Resume.pdf" target="_blank" class="btn primary-btn magnetic-btn">
+                    <i class="fas fa-file-download"></i>
+                    <span>Download Resume (PDF)</span>
                 </a>
-                <a href="contact.html" class="btn secondary-btn">
-                    Contact Me <i class="fas fa-arrow-right"></i>
+                <a href="contact.html" class="btn secondary-btn magnetic-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Hire / Contact Me</span>
                 </a>
+                <div class="hero-social-pills">
+                    <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" class="icon-pill" aria-label="LinkedIn Profile" title="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/Dhanush-kumar-m" target="_blank" class="icon-pill" aria-label="GitHub Profile" title="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <button type="button" class="icon-pill copy-trigger" data-copy="kumardhanush6494@gmail.com" aria-label="Copy Email Address" title="Copy Email">
+                        <i class="fas fa-envelope"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recruiter Quick-Scan Metrics Strip -->
+            <div class="metrics-strip hero-anim" style="--anim-delay: 0.56s;">
+                <div class="metric-card spotlight-card">
+                    <span class="metric-value" data-count="13" data-suffix="+">13+</span>
+                    <span class="metric-label">Shipped Projects</span>
+                </div>
+                <div class="metric-card spotlight-card">
+                    <span class="metric-value" data-count="3" data-suffix="">3</span>
+                    <span class="metric-label">Industry Internships</span>
+                </div>
+                <div class="metric-card spotlight-card">
+                    <span class="metric-value" data-count="5" data-suffix="">5</span>
+                    <span class="metric-label">Verified Certifications</span>
+                </div>
+                <div class="metric-card spotlight-card">
+                    <span class="metric-value">7.6</span>
+                    <span class="metric-label">B.E. CSE CGPA</span>
+                </div>
             </div>
         </div>
-        <a href="#about" class="scroll-down" aria-label="Scroll Down">
-            <i class="fas fa-chevron-down"></i>
+
+        <a href="#about" class="scroll-down" aria-label="Scroll to About section">
+            <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+            <span class="scroll-label">Explore Profile</span>
         </a>
     </header>
 
     <!-- Main Content Container -->
     <main>
-        <!-- About Section -->
+        <!-- About & Recruiter Snapshot Section -->
         <section id="about" class="reveal">
-            <h2>About Me</h2>
-            <div class="about-grid">
-                <div class="about-text">
+            <div class="section-header">
+                <span class="section-eyebrow">Candidate Overview</span>
+                <h2>About Me</h2>
+                <p class="section-lead">Engineering rigor paired with product-minded frontend and full-stack execution.</p>
+            </div>
+
+            <div class="about-layout">
+                <div class="about-card spotlight-card stagger-item">
+                    <div class="about-badge-row">
+                        <span class="tag-pill"><i class="fas fa-graduation-cap"></i> B.E. CSE Graduate</span>
+                        <span class="tag-pill"><i class="fas fa-bolt"></i> Immediate Joiner</span>
+                    </div>
                     <p>
-                        I am Dhanush Kumar M, a Computer Science and Engineering graduate from
-                        Dr. Mahalingam College of Engineering and Technology with a CGPA of 7.6.
+                        I am <strong>Dhanush Kumar M</strong>, a Computer Science and Engineering graduate from
+                        <strong>Dr. Mahalingam College of Engineering and Technology</strong> with a <strong>7.6 CGPA</strong>.
                     </p>
                     <p>
-                        My interests include Full Stack Development, Artificial Intelligence,
-                        Cloud Technologies, and Software Engineering. I enjoy transforming innovative ideas 
-                        into practical solutions and continuously enhancing my technical expertise through projects,
-                        internships, and hands-on learning experiences.
+                        Across <strong>three full-stack &amp; web development internships</strong> and <strong>13+ deployed applications</strong>,
+                        I have built production interfaces with React and Next.js, RESTful APIs with Node.js, Express, and Java/Spring Boot,
+                        and applied AI workflows using Retrieval-Augmented Generation (RAG) and LLM APIs.
                     </p>
                     <div class="about-info">
                         <div class="info-item">
-                            <span class="info-title">Degree:</span>
-                            <span class="info-value">B.E. Computer Science & Engineering</span>
+                            <span class="info-title">Degree</span>
+                            <span class="info-value">B.E. Computer Science &amp; Engineering</span>
                         </div>
                         <div class="info-item">
-                            <span class="info-title">Native Location:</span>
+                            <span class="info-title">Current Location</span>
+                            <span class="info-value">Bangalore, India (Open to Relocate)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-title">Native Location</span>
                             <span class="info-value">Tamil Nadu, India</span>
                         </div>
                         <div class="info-item">
-                            <span class="info-title">Current Location:</span>
-                            <span class="info-value">Bangalore, India</span>
+                            <span class="info-title">Target Roles</span>
+                            <span class="info-value">Software Engineer • Full Stack • Frontend</span>
                         </div>
                     </div>
                 </div>
+
+                <aside class="recruiter-card spotlight-card stagger-item">
+                    <div class="recruiter-card-header">
+                        <span class="recruiter-icon"><i class="fas fa-user-check"></i></span>
+                        <div>
+                            <h3>Recruiter Quick Summary</h3>
+                            <p>Key highlights for hiring teams</p>
+                        </div>
+                    </div>
+                    <ul class="recruiter-checklist">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Full Stack Delivery:</strong> End-to-end apps using React, Next.js, TypeScript, Node.js, Java/Spring Boot, MongoDB &amp; MySQL.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>AI Engineering:</strong> Built RAG pipelines (OpsMind AI), LLM campaign tools (AdVantage Gen AI), and AI prep hubs (CareerBridge AI).</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Verified Training:</strong> Java Full Stack certified by Tap Academy + AWS Cloud Foundations &amp; IoT credentials.</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span><strong>Team Ready:</strong> Agile Git workflows, REST API optimization, and clean, responsive UI engineering.</span>
+                        </li>
+                    </ul>
+                    <div class="recruiter-card-actions">
+                        <a href="./Dhanush_Resume.pdf" target="_blank" class="btn primary-btn btn-sm">
+                            <i class="fas fa-eye"></i> View Resume
+                        </a>
+                        <button type="button" class="btn secondary-btn btn-sm copy-trigger" data-copy="kumardhanush6494@gmail.com">
+                            <i class="fas fa-copy"></i> Copy Email
+                        </button>
+                    </div>
+                </aside>
             </div>
         </section>
 
         <!-- Skills Section -->
         <section id="skills" class="reveal">
-            <h2>Technical Skills</h2>
+            <div class="section-header">
+                <span class="section-eyebrow">Core Stack</span>
+                <h2>Technical Skills</h2>
+                <p class="section-lead">Production technologies used across internships, full-stack builds, and certifications.</p>
+            </div>
+
             <div class="skills-container">
-                <div class="skills-category">
-                    <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+                <div class="skills-category spotlight-card stagger-item">
+                    <h3><i class="fas fa-laptop-code"></i> Frontend Engineering</h3>
                     <div class="skills-grid">
-                        <div class="skill-card"><i class="fab fa-react" style="color: #61dafb;"></i> React.js</div>
-                        <div class="skill-card"><i class="fab fa-js-square" style="color: #f7df1e;"></i> JavaScript</div>
-                        <div class="skill-card"><i class="fab fa-html5" style="color: #e34f26;"></i> HTML5</div>
-                        <div class="skill-card"><i class="fab fa-css3-alt" style="color: #1572b6;"></i> CSS3</div>
+                        <div class="skill-card"><i class="fab fa-react" style="color: #61dafb;"></i><span>React.js</span></div>
+                        <div class="skill-card"><i class="fas fa-layer-group" style="color: #38bdf8;"></i><span>Next.js</span></div>
+                        <div class="skill-card"><i class="fas fa-code" style="color: #3178c6;"></i><span>TypeScript</span></div>
+                        <div class="skill-card"><i class="fab fa-js-square" style="color: #f7df1e;"></i><span>JavaScript</span></div>
+                        <div class="skill-card"><i class="fab fa-html5" style="color: #e34f26;"></i><span>HTML5</span></div>
+                        <div class="skill-card"><i class="fab fa-css3-alt" style="color: #1572b6;"></i><span>CSS3 / Tailwind</span></div>
                     </div>
                 </div>
-                <div class="skills-category">
-                    <h3><i class="fas fa-server"></i> Backend & Databases</h3>
+
+                <div class="skills-category spotlight-card stagger-item">
+                    <h3><i class="fas fa-server"></i> Backend &amp; Databases</h3>
                     <div class="skills-grid">
-                        <div class="skill-card"><i class="fab fa-node-js" style="color: #339933;"></i> Node.js</div>
-                        <div class="skill-card"><i class="fas fa-gear" style="color: #888888;"></i> Express.js</div>
-                        <div class="skill-card"><i class="fab fa-java" style="color: #007396;"></i> Java</div>
-                        <div class="skill-card"><i class="fas fa-database" style="color: #4db33d;"></i> MongoDB</div>
-                        <div class="skill-card"><i class="fas fa-columns" style="color: #00758f;"></i> MySQL</div>
+                        <div class="skill-card"><i class="fab fa-java" style="color: #f89820;"></i><span>Core Java</span></div>
+                        <div class="skill-card"><i class="fas fa-leaf" style="color: #6db33f;"></i><span>Spring Boot</span></div>
+                        <div class="skill-card"><i class="fab fa-node-js" style="color: #339933;"></i><span>Node.js</span></div>
+                        <div class="skill-card"><i class="fas fa-gear" style="color: #94a3b8;"></i><span>Express.js</span></div>
+                        <div class="skill-card"><i class="fas fa-database" style="color: #4db33d;"></i><span>MongoDB</span></div>
+                        <div class="skill-card"><i class="fas fa-columns" style="color: #00758f;"></i><span>MySQL</span></div>
                     </div>
                 </div>
-                <div class="skills-category">
-                    <h3><i class="fas fa-tools"></i> Systems & Tools</h3>
+
+                <div class="skills-category spotlight-card stagger-item">
+                    <h3><i class="fas fa-brain"></i> AI, Cloud &amp; Systems</h3>
                     <div class="skills-grid">
-                        <div class="skill-card"><i class="fab fa-linux" style="color: #f82c12;"></i> Linux</div>
-                        <div class="skill-card"><i class="fas fa-network-wired" style="color: #00a8cc;"></i> Networking</div>
-                        <div class="skill-card"><i class="fab fa-git-alt" style="color: #f05032;"></i> Git & GitHub</div>
+                        <div class="skill-card"><i class="fas fa-robot" style="color: #a78bfa;"></i><span>Gen AI &amp; RAG</span></div>
+                        <div class="skill-card"><i class="fab fa-python" style="color: #3776ab;"></i><span>Python</span></div>
+                        <div class="skill-card"><i class="fab fa-aws" style="color: #ff9900;"></i><span>AWS Cloud</span></div>
+                        <div class="skill-card"><i class="fab fa-linux" style="color: #f97316;"></i><span>Linux</span></div>
+                        <div class="skill-card"><i class="fas fa-network-wired" style="color: #06b6d4;"></i><span>Networking</span></div>
+                        <div class="skill-card"><i class="fab fa-git-alt" style="color: #f05032;"></i><span>Git &amp; GitHub</span></div>
                     </div>
                 </div>
             </div>
@@ -151,30 +275,59 @@
 
         <!-- Projects Section -->
         <section id="projects" class="reveal">
-            <h2>Featured Projects</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-water"></i></div>
-                    <h3>Flood Monitoring & Alert System</h3>
+            <div class="section-header">
+                <span class="section-eyebrow">Selected Work</span>
+                <h2>Featured Projects</h2>
+                <p class="section-lead">Filter by focus area or inspect live demos, source code, and project README documentation.</p>
+            </div>
+
+            <!-- Interactive Filter Bar -->
+            <div class="project-filters" role="tablist" aria-label="Filter projects by category">
+                <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+                    All Projects <span class="filter-count">13</span>
+                </button>
+                <button class="filter-btn" data-filter="ai-flagship" role="tab" aria-selected="false">
+                    AI &amp; Flagship <span class="filter-count">4</span>
+                </button>
+                <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">
+                    Full Stack &amp; Web <span class="filter-count">4</span>
+                </button>
+                <button class="filter-btn" data-filter="ui-clones" role="tab" aria-selected="false">
+                    UI Engineering <span class="filter-count">5</span>
+                </button>
+            </div>
+
+            <div class="project-grid" id="projectGrid">
+                <!-- Flagship AI & Systems -->
+                <article class="project-card spotlight-card featured-project" data-category="ai-flagship">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-user-graduate"></i></div>
+                        <span class="project-badge badge-flagship">Flagship</span>
+                    </div>
+                    <h3>CareerBridge AI</h3>
                     <p>
-                        Developed an IoT-powered monitoring system that tracks water levels
-                        and automatically sends SMS and Email alerts, improving disaster
-                        preparedness and public safety.
+                        Built an AI-powered placement preparation platform featuring company-specific tracks,
+                        aptitude &amp; coding modules, placement readiness analytics, and interactive mock interviews.
                     </p>
                     <div class="project-tech">
-                        <span>IoT</span>
-                        <span>C++</span>
-                        <span>Node.js</span>
-                        <span>Twilio</span>
+                        <span>Next.js</span>
+                        <span>React.js</span>
+                        <span>TypeScript</span>
+                        <span>Tailwind CSS</span>
+                        <span>Generative AI</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="https://github.com/Dhanush-kumar-m" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        <a href="https://github.com/Dhanush-kumar-m/CareerBridge-AI" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        <a href="#" class="readme-link" data-project="career-bridge-ai"><i class="fas fa-file-alt"></i> README</a>
+                        <a href="https://career-bridge-ai-chi.vercel.app/" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-brain"></i></div>
+                <article class="project-card spotlight-card featured-project" data-category="ai-flagship">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-brain"></i></div>
+                        <span class="project-badge badge-flagship">RAG AI</span>
+                    </div>
                     <h3>OpsMind AI</h3>
                     <p>
                         Built an AI-powered SOP Assistant using Retrieval-Augmented Generation
@@ -189,12 +342,15 @@
                     </div>
                     <div class="project-links">
                         <a href="https://github.com/Dhanush-kumar-m/OPSMIND-FRONTEND" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="https://github.com/Dhanush-kumar-m/OPSMIND-FRONTEND" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        <a href="https://github.com/Dhanush-kumar-m/OPSMIND-FRONTEND" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Repo</a>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-rectangle-ad"></i></div>
+                <article class="project-card spotlight-card featured-project" data-category="ai-flagship">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-rectangle-ad"></i></div>
+                        <span class="project-badge badge-flagship">LLM App</span>
+                    </div>
                     <h3>AdVantage Gen AI</h3>
                     <p>
                         Designed an AI-driven marketing platform capable of generating
@@ -209,110 +365,39 @@
                     </div>
                     <div class="project-links">
                         <a href="https://github.com/Dhanush-kumar-m" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="https://github.com/Dhanush-kumar-m" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        <a href="https://github.com/Dhanush-kumar-m" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> GitHub</a>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-user-graduate"></i></div>
-                    <h3>CareerBridge AI</h3>
+                <article class="project-card spotlight-card featured-project" data-category="ai-flagship">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-water"></i></div>
+                        <span class="project-badge badge-flagship">IoT + Cloud</span>
+                    </div>
+                    <h3>Flood Monitoring &amp; Alert System</h3>
                     <p>
-                        Built an AI-powered placement preparation platform featuring company-specific tracks,
-                        aptitude & coding modules, placement readiness analytics, and interactive mock interviews.
+                        Developed an IoT-powered monitoring system that tracks water levels
+                        and automatically sends SMS and Email alerts, improving disaster
+                        preparedness and public safety.
                     </p>
                     <div class="project-tech">
-                        <span>Next.js</span>
-                        <span>React.js</span>
-                        <span>TypeScript</span>
-                        <span>Tailwind CSS</span>
-                        <span>Generative AI</span>
+                        <span>IoT</span>
+                        <span>C++</span>
+                        <span>Node.js</span>
+                        <span>Twilio</span>
                     </div>
                     <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/CareerBridge-AI" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="#" class="readme-link" data-project="career-bridge-ai"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://career-bridge-ai-chi.vercel.app/" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        <a href="https://github.com/Dhanush-kumar-m" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        <a href="https://github.com/Dhanush-kumar-m" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> GitHub</a>
                     </div>
-                </div>
+                </article>
 
-                <!-- Clone & Full Stack Web Projects -->
-                <div class="project-card">
-                    <div class="project-icon"><i class="fab fa-spotify"></i></div>
-                    <h3>Spotify UI Clone</h3>
-                    <p>
-                        A premium music streaming web dashboard with sidebar navigation, music player controls, responsive search views, playlist detail views, and interactive track queues.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Audio UI</span>
+                <!-- Full Stack & Web Applications -->
+                <article class="project-card spotlight-card" data-category="fullstack">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
+                        <span class="project-badge">Web App</span>
                     </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/spotify-clone" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="#" class="readme-link" data-project="spotify-clone"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://spotify-ui-clone-self.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fab fa-instagram"></i></div>
-                    <h3>Instagram UI Clone</h3>
-                    <p>
-                        A highly detailed, responsive social media interface featuring feed layouts, stories carousel, search, explorer grid, reels player, direct messaging, and interactive profile dashboards.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Flexbox/Grid</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/instagram-clone" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="#" class="readme-link" data-project="instagram-clone"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://instagram-clone-zeta-eight.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fab fa-linkedin-in"></i></div>
-                    <h3>LinkedIn UI Clone</h3>
-                    <p>
-                        A responsive professional networking layout featuring job listings feed, connect request lists, interactive chat boxes, profile builders, and dynamic notification drawers.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Web Layouts</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/linkedin-clone" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="#" class="readme-link" data-project="linkedin-clone"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://liclone-dhanush-782.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-play"></i></div>
-                    <h3>Netflix UI Clone</h3>
-                    <p>
-                        A streaming site interface with dynamic landing page categories, cinematic hero banners, interactive watchlist filters, profile selectors, and responsive video display grids.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Media Queries</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/netflix" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="#" class="readme-link" data-project="netflix"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://netflix-ui-clone-seven-lilac.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
                     <h3>Ecommerce Store</h3>
                     <p>
                         A full online store frontend featuring dynamic product list filters, interactive shopping cart counts, wishlist tracking, and a detailed product breakdown page.
@@ -326,12 +411,15 @@
                     <div class="project-links">
                         <a href="https://github.com/Dhanush-kumar-m/ecommerce" target="_blank"><i class="fab fa-github"></i> Code</a>
                         <a href="#" class="readme-link" data-project="ecommerce"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://ecommerce-two-lake-90.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        <a href="https://ecommerce-two-lake-90.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-utensils"></i></div>
+                <article class="project-card spotlight-card" data-category="fullstack">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-utensils"></i></div>
+                        <span class="project-badge">Web App</span>
+                    </div>
                     <h3>Restaurant Directory</h3>
                     <p>
                         A food discovery and ordering dashboard with responsive restaurant lists, menus, and ordering cards, alongside detailed review ratings.
@@ -345,31 +433,15 @@
                     <div class="project-links">
                         <a href="https://github.com/Dhanush-kumar-m/restaurant" target="_blank"><i class="fab fa-github"></i> Code</a>
                         <a href="#" class="readme-link" data-project="restaurant"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://restaurant-directory-self.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        <a href="https://restaurant-directory-self.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h3>Tap Academy Clone</h3>
-                    <p>
-                        An educational agency portal clone showing course packages, responsive reviews, placement grids, and smooth course inquiry dialogs.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Interactive UI</span>
+                <article class="project-card spotlight-card" data-category="fullstack">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-rocket"></i></div>
+                        <span class="project-badge">Agency Site</span>
                     </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/Tap-colne" target="_blank"><i class="fab fa-github"></i> Code</a>
-                        <a href="#" class="readme-link" data-project="tap-academy-clone"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://tap-clone.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-rocket"></i></div>
                     <h3>NovaTech Agency</h3>
                     <p>
                         A modern digital agency landing page built with glassmorphic cards, service descriptions, scroll effects, responsive header, and FAQ accordion menus.
@@ -383,12 +455,15 @@
                     <div class="project-links">
                         <a href="https://github.com/Dhanush-kumar-m/novatech" target="_blank"><i class="fab fa-github"></i> Code</a>
                         <a href="#" class="readme-link" data-project="novatech"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://novatech-silk.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        <a href="https://novatech-silk.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                     </div>
-                </div>
+                </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-calendar-alt"></i></div>
+                <article class="project-card spotlight-card" data-category="fullstack">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-calendar-alt"></i></div>
+                        <span class="project-badge">Event Portal</span>
+                    </div>
                     <h3>Festx 2026 Landing</h3>
                     <p>
                         A vibrant event celebration landing page showing schedule timetables, event registration, countdown timers, and speaker details.
@@ -402,20 +477,141 @@
                     <div class="project-links">
                         <a href="https://github.com/Dhanush-kumar-m/fest-2026" target="_blank"><i class="fab fa-github"></i> Code</a>
                         <a href="#" class="readme-link" data-project="fest-2026"><i class="fas fa-file-alt"></i> README</a>
-                        <a href="https://festx-2026.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                        <a href="https://festx-2026.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
                     </div>
-                </div>
+                </article>
+
+                <!-- UI & Frontend Engineering -->
+                <article class="project-card spotlight-card" data-category="ui-clones">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fab fa-spotify"></i></div>
+                        <span class="project-badge">UI System</span>
+                    </div>
+                    <h3>Spotify UI Clone</h3>
+                    <p>
+                        A music streaming web dashboard with sidebar navigation, music player controls, responsive search views, playlist detail views, and interactive track queues.
+                    </p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Audio UI</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Dhanush-kumar-m/spotify-clone" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        <a href="#" class="readme-link" data-project="spotify-clone"><i class="fas fa-file-alt"></i> README</a>
+                        <a href="https://spotify-ui-clone-self.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    </div>
+                </article>
+
+                <article class="project-card spotlight-card" data-category="ui-clones">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fab fa-instagram"></i></div>
+                        <span class="project-badge">UI System</span>
+                    </div>
+                    <h3>Instagram UI Clone</h3>
+                    <p>
+                        A detailed, responsive social media interface featuring feed layouts, stories carousel, search, explorer grid, reels player, direct messaging, and profile dashboards.
+                    </p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Flexbox/Grid</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Dhanush-kumar-m/instagram-clone" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        <a href="#" class="readme-link" data-project="instagram-clone"><i class="fas fa-file-alt"></i> README</a>
+                        <a href="https://instagram-clone-zeta-eight.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    </div>
+                </article>
+
+                <article class="project-card spotlight-card" data-category="ui-clones">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fab fa-linkedin-in"></i></div>
+                        <span class="project-badge">UI System</span>
+                    </div>
+                    <h3>LinkedIn UI Clone</h3>
+                    <p>
+                        A responsive professional networking layout featuring job listings feed, connect request lists, interactive chat boxes, profile builders, and notification drawers.
+                    </p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Web Layouts</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Dhanush-kumar-m/linkedin-clone" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        <a href="#" class="readme-link" data-project="linkedin-clone"><i class="fas fa-file-alt"></i> README</a>
+                        <a href="https://liclone-dhanush-782.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    </div>
+                </article>
+
+                <article class="project-card spotlight-card" data-category="ui-clones">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-play"></i></div>
+                        <span class="project-badge">UI System</span>
+                    </div>
+                    <h3>Netflix UI Clone</h3>
+                    <p>
+                        A streaming site interface with dynamic landing page categories, cinematic hero banners, interactive watchlist filters, profile selectors, and responsive video grids.
+                    </p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Media Queries</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Dhanush-kumar-m/netflix" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        <a href="#" class="readme-link" data-project="netflix"><i class="fas fa-file-alt"></i> README</a>
+                        <a href="https://netflix-ui-clone-seven-lilac.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    </div>
+                </article>
+
+                <article class="project-card spotlight-card" data-category="ui-clones">
+                    <div class="project-top">
+                        <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <span class="project-badge">UI System</span>
+                    </div>
+                    <h3>Tap Academy Clone</h3>
+                    <p>
+                        An educational portal clone showing course packages, responsive reviews, placement grids, and smooth course inquiry dialogs.
+                    </p>
+                    <div class="project-tech">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Interactive UI</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/Dhanush-kumar-m/Tap-colne" target="_blank"><i class="fab fa-github"></i> Code</a>
+                        <a href="#" class="readme-link" data-project="tap-academy-clone"><i class="fas fa-file-alt"></i> README</a>
+                        <a href="https://tap-clone.vercel.app" target="_blank" class="demo-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                    </div>
+                </article>
             </div>
         </section>
 
         <!-- Experience Section -->
         <section id="internships" class="reveal">
-            <h2>Professional Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
+            <div class="section-header">
+                <span class="section-eyebrow">Work History</span>
+                <h2>Professional Experience</h2>
+                <p class="section-lead">Hands-on full-stack and frontend delivery across three engineering internships.</p>
+            </div>
+
+            <div class="timeline" id="experienceTimeline">
+                <div class="timeline-progress" id="timelineProgress" aria-hidden="true"></div>
+
+                <div class="timeline-item stagger-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date"><i class="far fa-calendar-alt"></i> Internship</span>
+                    <div class="timeline-content spotlight-card">
+                        <div class="timeline-meta">
+                            <span class="timeline-date"><i class="far fa-calendar-alt"></i> Internship</span>
+                            <span class="timeline-stack">MERN Stack • REST APIs</span>
+                        </div>
                         <h3>Infotact Solutions</h3>
                         <h4 class="role-title">Full Stack Development Intern</h4>
                         <p>
@@ -423,32 +619,55 @@
                             Node.js, Express.js, MongoDB, REST APIs, and modern software
                             development methodologies.
                         </p>
+                        <div class="timeline-tags">
+                            <span>React.js</span>
+                            <span>Node.js</span>
+                            <span>Express.js</span>
+                            <span>MongoDB</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="timeline-item">
+                <div class="timeline-item stagger-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date"><i class="far fa-calendar-alt"></i> Internship</span>
+                    <div class="timeline-content spotlight-card">
+                        <div class="timeline-meta">
+                            <span class="timeline-date"><i class="far fa-calendar-alt"></i> Internship</span>
+                            <span class="timeline-stack">Frontend &amp; Backend Web</span>
+                        </div>
                         <h3>Skilled Answer Info Solutions</h3>
                         <h4 class="role-title">Web Development Intern</h4>
                         <p>
                             Worked on frontend and backend web development projects while
                             enhancing software engineering, debugging, and problem-solving skills.
                         </p>
+                        <div class="timeline-tags">
+                            <span>Web UI</span>
+                            <span>Debugging</span>
+                            <span>Responsive Design</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="timeline-item">
+                <div class="timeline-item stagger-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date"><i class="far fa-calendar-alt"></i> Internship</span>
+                    <div class="timeline-content spotlight-card">
+                        <div class="timeline-meta">
+                            <span class="timeline-date"><i class="far fa-calendar-alt"></i> Internship</span>
+                            <span class="timeline-stack">Agile Git Workflows</span>
+                        </div>
                         <h3>Nandha Info Tech</h3>
                         <h4 class="role-title">Full Stack Developer Intern</h4>
                         <p>
                             Participated in full stack application development using React.js,
                             Node.js, Express.js, Git, and collaborative development workflows.
                         </p>
+                        <div class="timeline-tags">
+                            <span>React.js</span>
+                            <span>Node.js</span>
+                            <span>Express.js</span>
+                            <span>Git</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -456,50 +675,124 @@
 
         <!-- Certifications Section -->
         <section id="certificates" class="reveal">
-            <h2>Certifications</h2>
+            <div class="section-header">
+                <span class="section-eyebrow">Verified Credentials</span>
+                <h2>Certifications</h2>
+                <p class="section-lead">Verified course completions, cloud foundations, and internship credentials.</p>
+            </div>
+
             <div class="cert-grid">
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fab fa-java"></i></div>
+                <div class="cert-card cert-featured spotlight-card stagger-item">
+                    <div class="cert-header-row">
+                        <div class="cert-icon"><i class="fab fa-java"></i></div>
+                        <span class="cert-verified-badge"><i class="fas fa-shield-check"></i> Verified • Tap Academy</span>
+                    </div>
                     <h3>Java Full Stack Web Development</h3>
                     <p>Successfully completed comprehensive course training at Tap Academy covering Core Java, Spring Boot, React, and MySQL.</p>
-                    <a href="https://drive.google.com/file/d/1WZUZkMYXgCLsKNx-cZXtzEaDr3dNQtiX/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
-                    </a>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h3>Training Certificate</h3>
-                    <p>Completed intensive training in modern technologies and software development methods.</p>
-                    <a href="https://drive.google.com/file/d/1UPx4nwHQ4pZEl3L29PIw-2zVAlVzhvxo/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
-                    </a>
-                </div>
-
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-file-contract"></i></div>
-                    <h3>Internship Certificate</h3>
-                    <p>Recognized for hands-on contributions and skill development in full stack engineering.</p>
-                    <a href="https://drive.google.com/file/d/1p4PE0tI5KWZNlV-plyn2-Tv4e0_1cfvl/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
+                    <div class="cert-tags">
+                        <span>Core Java</span>
+                        <span>Spring Boot</span>
+                        <span>React</span>
+                        <span>MySQL</span>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1WZUZkMYXgCLsKNx-cZXtzEaDr3dNQtiX/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link">
+                        View Certificate <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
                 </div>
 
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-microchip"></i></div>
-                    <h3>IoT Certificate</h3>
-                    <p>Successfully completed professional training in IoT architectures and implementations.</p>
-                    <a href="https://drive.google.com/file/d/1EcPp39jlEc4gdinCI31iE3_fOpnxURg7/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
-                    </a>
-                </div>
-
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fab fa-aws"></i></div>
+                <div class="cert-card spotlight-card stagger-item">
+                    <div class="cert-header-row">
+                        <div class="cert-icon"><i class="fab fa-aws"></i></div>
+                        <span class="cert-verified-badge">Cloud Credential</span>
+                    </div>
                     <h3>AWS Cloud Foundations</h3>
                     <p>Acquired foundational understanding of AWS Cloud services, security, and architectures.</p>
-                    <a href="https://drive.google.com/file/d/1wT0o-C7efI61Ky9L6vP6BciU-HGCeXCK/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
+                    <div class="cert-tags">
+                        <span>AWS</span>
+                        <span>Cloud Architecture</span>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1wT0o-C7efI61Ky9L6vP6BciU-HGCeXCK/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link">
+                        View Certificate <i class="fas fa-arrow-up-right-from-square"></i>
                     </a>
+                </div>
+
+                <div class="cert-card spotlight-card stagger-item">
+                    <div class="cert-header-row">
+                        <div class="cert-icon"><i class="fas fa-file-contract"></i></div>
+                        <span class="cert-verified-badge">Industry Credential</span>
+                    </div>
+                    <h3>Internship Certificate</h3>
+                    <p>Recognized for hands-on contributions and skill development in full stack engineering.</p>
+                    <div class="cert-tags">
+                        <span>Full Stack</span>
+                        <span>Production</span>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1p4PE0tI5KWZNlV-plyn2-Tv4e0_1cfvl/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link">
+                        View Certificate <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <div class="cert-card spotlight-card stagger-item">
+                    <div class="cert-header-row">
+                        <div class="cert-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <span class="cert-verified-badge">Technical Training</span>
+                    </div>
+                    <h3>Training Certificate</h3>
+                    <p>Completed intensive training in modern technologies and software development methods.</p>
+                    <div class="cert-tags">
+                        <span>Software Dev</span>
+                        <span>Engineering</span>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1UPx4nwHQ4pZEl3L29PIw-2zVAlVzhvxo/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link">
+                        View Certificate <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <div class="cert-card spotlight-card stagger-item">
+                    <div class="cert-header-row">
+                        <div class="cert-icon"><i class="fas fa-microchip"></i></div>
+                        <span class="cert-verified-badge">Hardware + Software</span>
+                    </div>
+                    <h3>IoT Certificate</h3>
+                    <p>Successfully completed professional training in IoT architectures and implementations.</p>
+                    <div class="cert-tags">
+                        <span>IoT</span>
+                        <span>Embedded</span>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1EcPp39jlEc4gdinCI31iE3_fOpnxURg7/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link">
+                        View Certificate <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recruiter Hiring CTA Section -->
+        <section id="hire-cta" class="reveal">
+            <div class="cta-banner spotlight-card">
+                <div class="cta-banner-content">
+                    <span class="availability-pill">
+                        <span class="pulse-dot"></span>
+                        Available for Immediate Onboarding
+                    </span>
+                    <h2>Looking to hire a Software Engineer?</h2>
+                    <p>
+                        I am actively seeking Software Engineer, Full Stack Developer, and Frontend Developer roles.
+                        Grab my resume or reach out directly to schedule an interview.
+                    </p>
+                </div>
+                <div class="cta-banner-actions">
+                    <a href="./Dhanush_Resume.pdf" target="_blank" class="btn primary-btn magnetic-btn">
+                        <i class="fas fa-file-download"></i>
+                        <span>Download Resume</span>
+                    </a>
+                    <a href="contact.html" class="btn secondary-btn magnetic-btn">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Schedule / Contact</span>
+                    </a>
+                    <button type="button" class="btn ghost-btn copy-trigger" data-copy="kumardhanush6494@gmail.com">
+                        <i class="fas fa-envelope"></i>
+                        <span>kumardhanush6494@gmail.com</span>
+                    </button>
                 </div>
             </div>
         </section>
@@ -508,7 +801,7 @@
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <p>© 2026 Dhanush Kumar M • Software Engineer • All Rights Reserved</p>
+            <p>© 2026 Dhanush Kumar M • Software Engineer • Built for fast recruiter review</p>
             <div class="footer-socials">
                 <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
                 <a href="https://github.com/Dhanush-kumar-m" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -517,48 +810,53 @@
         </div>
     </footer>
 
+    <!-- Toast Notification Container -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
     <!-- Chat Bot Interface -->
-    <button id="chatToggle" aria-label="Open Chatbot Assistant">
+    <button id="chatToggle" aria-label="Open Recruiter Assistant">
         <i class="fas fa-comment-dots"></i>
     </button>
 
-    <div id="chatbot">
+    <div id="chatbot" role="dialog" aria-label="Portfolio Recruiter Assistant">
         <div id="chat-header">
             <div class="chat-header-info">
                 <div class="chat-avatar"><i class="fas fa-robot"></i></div>
                 <div>
-                    <h4>Portfolio Assistant</h4>
+                    <h4>Recruiter Assistant</h4>
                     <span class="chat-status"><span class="status-dot"></span> Online</span>
                 </div>
             </div>
-            <span id="closeChat"><i class="fas fa-times"></i></span>
+            <button type="button" id="closeChat" aria-label="Close Assistant"><i class="fas fa-times"></i></button>
         </div>
-        
+
         <div id="chat-body">
             <div class="bot">
-                👋 Welcome to Dhanush Kumar's Portfolio. 
+                👋 Welcome! I'm Dhanush's portfolio assistant.
                 <br><br>
-                How can I help you today? Feel free to ask about his skills, experience, projects, or select a quick option below!
+                Hiring for a Software Engineer or Full Stack role? Ask me about his <b>skills</b>, <b>internships</b>, <b>Tap Academy certification</b>, <b>projects</b>, or <b>availability</b>!
             </div>
         </div>
-        
+
         <div class="chat-suggestions">
-            <button class="chip" onclick="sendSuggested('About')">About</button>
+            <button class="chip" onclick="sendSuggested('Why Hire?')">Why Hire?</button>
             <button class="chip" onclick="sendSuggested('Skills')">Skills</button>
-            <button class="chip" onclick="sendSuggested('Projects')">Projects</button>
+            <button class="chip" onclick="sendSuggested('Experience')">Experience</button>
+            <button class="chip" onclick="sendSuggested('Certifications')">Certifications</button>
+            <button class="chip" onclick="sendSuggested('Resume')">Resume</button>
             <button class="chip" onclick="sendSuggested('Contact')">Contact</button>
         </div>
 
         <div id="chat-input">
-            <input type="text" id="userInput" placeholder="Ask me anything..." autocomplete="off">
-            <button onclick="sendMessage()">
+            <input type="text" id="userInput" placeholder="Ask about skills, projects, availability..." autocomplete="off">
+            <button type="button" onclick="sendMessage()" aria-label="Send Message">
                 <i class="fas fa-paper-plane"></i>
             </button>
         </div>
     </div>
 
     <!-- README Modal -->
-    <div id="readmeModal" class="modal">
+    <div id="readmeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="modalTitle">Project Documentation</h3>
