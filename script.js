@@ -215,8 +215,9 @@ function initConstellationBackground() {
         }
     }
 
-    function resize() {
+    function resize(forceRecreate = true) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const prevWidth = width;
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = Math.floor(width * dpr);
@@ -224,13 +225,15 @@ function initConstellationBackground() {
         canvas.style.width = `${width}px`;
         canvas.style.height = `${height}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        createParticles();
+        if (forceRecreate || Math.abs(width - prevWidth) > 40) {
+            createParticles();
+        }
     }
 
     function drawFrame() {
         ctx.clearRect(0, 0, width, height);
         const isDark = document.body.classList.contains("dark");
-        const baseScale = isDark ? 1.0 : 0.65;
+        const baseScale = isDark ? 0.72 : 0.48;
 
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
@@ -238,7 +241,7 @@ function initConstellationBackground() {
             if (!prefersReducedMotion) {
                 p.x += p.vx;
                 p.y += p.vy;
-                p.phase += 0.015;
+                p.phase += 0.014;
 
                 if (p.y < -10) {
                     p.y = height + 10;
@@ -248,15 +251,14 @@ function initConstellationBackground() {
                 if (p.x > width + 10) p.x = -10;
             }
 
-            const pulse = 0.7 + 0.3 * Math.sin(p.phase);
-            ctx.save();
+            const pulse = 0.72 + 0.28 * Math.sin(p.phase);
             ctx.globalAlpha = p.alpha * pulse * baseScale;
             ctx.fillStyle = p.color;
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fill();
-            ctx.restore();
         }
+        ctx.globalAlpha = 1;
 
         if (!prefersReducedMotion) {
             animId = requestAnimationFrame(drawFrame);
@@ -264,7 +266,7 @@ function initConstellationBackground() {
     }
 
     window.addEventListener("resize", () => {
-        resize();
+        resize(false);
         if (prefersReducedMotion) drawFrame();
     });
 

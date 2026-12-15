@@ -109,7 +109,8 @@ main {
 */
 
 /* =====================================================
-   NEXUS-INSPIRED MULTI-LAYER ANIMATED BACKGROUND
+   MNC-GRADE ARCHITECTURAL GRID & SMOOTH AURORA BACKGROUND
+   Zero CSS filter:blur() for 60fps on all laptops & mobiles
 ===================================================== */
 
 .nexus-bg {
@@ -122,140 +123,118 @@ main {
     z-index: 0;
 }
 
-/* Layer 1: Deep Navy Base with Subtle Gradient Drift */
+/* Layer 1: Deep Navy Base */
 .nexus-base {
     position: absolute;
-    inset: -10%;
-    background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 80% 75%, rgba(124, 58, 237, 0.14) 0%, transparent 50%),
-                #f8fafc;
-    background-size: 160% 160%;
-    animation: nexusBaseFlow 24s ease-in-out infinite alternate;
+    inset: 0;
+    background: linear-gradient(160deg, #f8fafc 0%, #eff6ff 52%, #f5f3ff 100%);
     transition: background 0.5s ease;
 }
 
 body.dark .nexus-base {
-    background: radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.18) 0%, transparent 48%),
-                radial-gradient(circle at 78% 82%, rgba(124, 58, 237, 0.18) 0%, transparent 52%),
-                linear-gradient(145deg, #050816 0%, #080d22 50%, #050816 100%);
-    background-size: 160% 160%;
+    background: radial-gradient(ellipse 90% 60% at 50% -10%, #0f1b3d 0%, #050816 65%),
+                #050816;
 }
 
-@keyframes nexusBaseFlow {
-    0% { background-position: 0% 0%; }
-    100% { background-position: 100% 100%; }
-}
-
-/* Layer 2: Large Organic Morphing Gradient Shapes */
-.nexus-blob {
-    position: absolute;
-    border-radius: 42% 58% 65% 35% / 45% 38% 62% 55%;
-    filter: blur(85px);
-    opacity: 0.2;
-    will-change: transform, border-radius;
-    mix-blend-mode: normal;
-}
-
-body.dark .nexus-blob {
-    opacity: 0.34;
-}
-
-.nexus-blob-1 {
-    width: 580px;
-    height: 540px;
-    top: -12%;
-    left: -8%;
-    background: radial-gradient(circle at 35% 35%, #60A5FA 0%, #2563EB 48%, rgba(37, 99, 235, 0) 78%);
-    animation: nexusDrift1 22s ease-in-out infinite alternate,
-               nexusMorph 16s ease-in-out infinite alternate;
-}
-
-.nexus-blob-2 {
-    width: 640px;
-    height: 600px;
-    bottom: -16%;
-    right: -10%;
-    background: radial-gradient(circle at 60% 45%, #7C3AED 0%, #2563EB 55%, rgba(124, 58, 237, 0) 80%);
-    animation: nexusDrift2 26s ease-in-out infinite alternate,
-               nexusMorph 20s ease-in-out infinite alternate-reverse;
-}
-
-.nexus-blob-3 {
-    width: 480px;
-    height: 460px;
-    top: 38%;
-    left: 42%;
-    background: radial-gradient(circle at 50% 50%, rgba(96, 165, 250, 0.85) 0%, rgba(124, 58, 237, 0.65) 45%, rgba(5, 8, 22, 0) 76%);
-    opacity: 0.14;
-    animation: nexusDrift3 28s ease-in-out infinite alternate,
-               nexusMorph 18s ease-in-out infinite alternate;
-}
-
-body.dark .nexus-blob-3 {
-    opacity: 0.24;
-}
-
-@keyframes nexusMorph {
-    0% {
-        border-radius: 42% 58% 65% 35% / 45% 38% 62% 55%;
-    }
-    50% {
-        border-radius: 62% 38% 44% 56% / 58% 64% 36% 42%;
-    }
-    100% {
-        border-radius: 35% 65% 52% 48% / 40% 55% 45% 60%;
-    }
-}
-
-@keyframes nexusDrift1 {
-    0% {
-        transform: translate3d(var(--nx-px, 0px), var(--nx-py, 0px), 0) rotate(0deg) scale(1);
-    }
-    50% {
-        transform: translate3d(calc(8vw + var(--nx-px, 0px)), calc(6vh + var(--nx-py, 0px)), 0) rotate(18deg) scale(1.08);
-    }
-    100% {
-        transform: translate3d(calc(3vw + var(--nx-px, 0px)), calc(12vh + var(--nx-py, 0px)), 0) rotate(-10deg) scale(0.96);
-    }
-}
-
-@keyframes nexusDrift2 {
-    0% {
-        transform: translate3d(calc(-1 * var(--nx-px, 0px)), calc(-1 * var(--nx-py, 0px)), 0) rotate(0deg) scale(1);
-    }
-    50% {
-        transform: translate3d(calc(-8vw - var(--nx-px, 0px)), calc(-7vh - var(--nx-py, 0px)), 0) rotate(-16deg) scale(1.07);
-    }
-    100% {
-        transform: translate3d(calc(-4vw - var(--nx-px, 0px)), calc(-12vh - var(--nx-py, 0px)), 0) rotate(12deg) scale(0.95);
-    }
-}
-
-@keyframes nexusDrift3 {
-    0% {
-        transform: translate3d(calc(-50% + var(--nx-px, 0px) * 0.6), calc(-50% + var(--nx-py, 0px) * 0.6), 0) scale(0.95);
-    }
-    50% {
-        transform: translate3d(calc(-42% + var(--nx-px, 0px) * 0.6), calc(-56% + var(--nx-py, 0px) * 0.6), 0) scale(1.1);
-    }
-    100% {
-        transform: translate3d(calc(-58% + var(--nx-px, 0px) * 0.6), calc(-44% + var(--nx-py, 0px) * 0.6), 0) scale(1);
-    }
-}
-
-/* Layer 3: Soft Radial Ambient Lighting */
-.nexus-ambient {
+/* Layer 2: Crisp Architectural Hairline Grid with Radial Fade */
+.nexus-grid {
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(96, 165, 250, 0.14), transparent 70%),
-                radial-gradient(ellipse 55% 40% at 85% 35%, rgba(124, 58, 237, 0.12), transparent 68%);
+    background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+    background-size: 52px 52px;
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 30%, transparent 100%);
     opacity: 0.7;
 }
 
-body.dark .nexus-ambient {
-    background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(96, 165, 250, 0.16), transparent 70%),
-                radial-gradient(ellipse 55% 40% at 85% 35%, rgba(124, 58, 237, 0.15), transparent 68%);
+body.dark .nexus-grid {
+    background-image:
+        linear-gradient(to right, rgba(96, 165, 250, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(96, 165, 250, 0.055) 1px, transparent 1px);
     opacity: 0.9;
+}
+
+/* Layer 3: Pre-Feathered Radial Aurora Washes (GPU translate3d only) */
+.nexus-aurora {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+    pointer-events: none;
+}
+
+.nexus-aurora-1 {
+    width: min(760px, 85vw);
+    height: min(620px, 75vw);
+    top: -16%;
+    left: -10%;
+    background: radial-gradient(closest-side,
+        rgba(37, 99, 235, 0.16) 0%,
+        rgba(96, 165, 250, 0.07) 48%,
+        rgba(37, 99, 235, 0) 100%);
+    animation: auroraFloat1 22s ease-in-out infinite alternate;
+}
+
+.nexus-aurora-2 {
+    width: min(780px, 88vw);
+    height: min(640px, 78vw);
+    bottom: -18%;
+    right: -12%;
+    background: radial-gradient(closest-side,
+        rgba(124, 58, 237, 0.15) 0%,
+        rgba(37, 99, 235, 0.06) 50%,
+        rgba(124, 58, 237, 0) 100%);
+    animation: auroraFloat2 28s ease-in-out infinite alternate;
+}
+
+body.dark .nexus-aurora-1 {
+    background: radial-gradient(closest-side,
+        rgba(37, 99, 235, 0.28) 0%,
+        rgba(96, 165, 250, 0.12) 48%,
+        rgba(5, 8, 22, 0) 100%);
+}
+
+body.dark .nexus-aurora-2 {
+    background: radial-gradient(closest-side,
+        rgba(124, 58, 237, 0.26) 0%,
+        rgba(37, 99, 235, 0.1) 50%,
+        rgba(5, 8, 22, 0) 100%);
+}
+
+@keyframes auroraFloat1 {
+    0% {
+        transform: translate3d(var(--nx-px, 0px), var(--nx-py, 0px), 0) scale(1);
+    }
+    50% {
+        transform: translate3d(calc(10vw + var(--nx-px, 0px)), calc(7vh + var(--nx-py, 0px)), 0) scale(1.06);
+    }
+    100% {
+        transform: translate3d(calc(4vw + var(--nx-px, 0px)), calc(14vh + var(--nx-py, 0px)), 0) scale(0.97);
+    }
+}
+
+@keyframes auroraFloat2 {
+    0% {
+        transform: translate3d(calc(-1 * var(--nx-px, 0px)), calc(-1 * var(--nx-py, 0px)), 0) scale(1);
+    }
+    50% {
+        transform: translate3d(calc(-10vw - var(--nx-px, 0px)), calc(-8vh - var(--nx-py, 0px)), 0) scale(1.05);
+    }
+    100% {
+        transform: translate3d(calc(-4vw - var(--nx-px, 0px)), calc(-14vh - var(--nx-py, 0px)), 0) scale(0.96);
+    }
+}
+
+/* Layer 4: Soft Top Focal Spotlight */
+.nexus-ambient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 42% at 50% 0%, rgba(96, 165, 250, 0.11), transparent 72%);
+}
+
+body.dark .nexus-ambient {
+    background: radial-gradient(ellipse 70% 42% at 50% 0%, rgba(96, 165, 250, 0.14), transparent 72%);
 }
 
 /* Mouse spotlight glow container */
@@ -446,59 +425,6 @@ body:not(.dark) .navbar {
     padding: 120px 20px 80px 20px;
     position: relative;
     overflow: hidden;
-}
-
-/* Decorative animated shape meshes */
-.hero-bg-shapes {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    pointer-events: none;
-}
-
-.shape {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: 0.12;
-    animation: floatShape 20s infinite ease-in-out alternate;
-}
-
-body.dark .shape {
-    opacity: 0.18;
-}
-
-.shape-1 {
-    width: 400px;
-    height: 400px;
-    background: var(--primary);
-    top: 10%;
-    left: 10%;
-    animation-delay: 0s;
-}
-
-.shape-2 {
-    width: 450px;
-    height: 450px;
-    background: var(--secondary);
-    bottom: 10%;
-    right: 10%;
-    animation-delay: -5s;
-}
-
-@keyframes floatShape {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-    50% {
-        transform: translate(80px, 50px) scale(1.1);
-    }
-    100% {
-        transform: translate(-40px, -80px) scale(0.9);
-    }
 }
 
 .hero-content {
@@ -1535,20 +1461,22 @@ footer {
         background: rgba(5, 8, 22, 0.96);
     }
 
-    /* Mobile Nexus Background Simplification */
-    .nexus-blob {
-        filter: blur(55px);
+    /* Mobile Background Tuning (Smooth 60fps on all phones) */
+    .nexus-grid {
+        background-size: 40px 40px;
+        opacity: 0.55;
     }
-    .nexus-blob-1 {
-        width: 340px;
-        height: 320px;
+    .nexus-aurora-1 {
+        width: 95vw;
+        height: 95vw;
+        top: -10%;
+        left: -18%;
     }
-    .nexus-blob-2 {
-        width: 360px;
-        height: 340px;
-    }
-    .nexus-blob-3 {
-        display: none;
+    .nexus-aurora-2 {
+        width: 95vw;
+        height: 95vw;
+        bottom: -12%;
+        right: -18%;
     }
     .mouse-glow {
         display: none;
@@ -1641,7 +1569,7 @@ footer {
 
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
-    .nexus-base, .nexus-blob, .shape, .hero-badge, .scroll-down, .typed-cursor {
+    .nexus-aurora, .hero-badge, .scroll-down, .typed-cursor {
         animation: none !important;
     }
     .reveal {
