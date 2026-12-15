@@ -14,11 +14,11 @@
     --text-muted: #64748b;
     
     /* Branding Colors */
-    --primary: #6366f1; /* Indigo */
-    --secondary: #06b6d4; /* Cyan */
-    --accent: #d946ef; /* Fuchsia */
-    --primary-gradient: linear-gradient(135deg, var(--primary), var(--secondary));
-    --accent-gradient: linear-gradient(135deg, var(--secondary), var(--accent));
+    --primary: #2563EB; /* Primary Blue */
+    --secondary: #60A5FA; /* Light Blue */
+    --accent: #7C3AED; /* Purple */
+    --primary-gradient: linear-gradient(135deg, #2563EB, #7C3AED);
+    --accent-gradient: linear-gradient(135deg, #60A5FA, #7C3AED);
     
     /* System Colors */
     --success: #10b981;
@@ -28,8 +28,8 @@
     --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
     --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
     --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.12);
-    --glow-color: rgba(99, 102, 241, 0.15);
-    --card-glow: 0 0 20px rgba(99, 102, 241, 0.05);
+    --glow-color: rgba(37, 99, 235, 0.12);
+    --card-glow: 0 0 24px rgba(124, 58, 237, 0.06);
     
     /* Layout Constants */
     --radius-sm: 8px;
@@ -39,22 +39,22 @@
     --transition-fast: all 0.2s ease;
 }
 
-/* Dark Mode Palette (Cyberpunk / Modern Slate) */
+/* Dark Mode Palette (Nexus Deep Navy + Blue/Purple) */
 body.dark {
-    --bg-primary: #000000;
-    --bg-secondary: #050508;
-    --bg-card: rgba(10, 10, 15, 0.7);
-    --border-color: rgba(255, 255, 255, 0.07);
+    --bg-primary: #050816;
+    --bg-secondary: #0b1120;
+    --bg-card: rgba(17, 24, 39, 0.72);
+    --border-color: rgba(96, 165, 250, 0.12);
     
     --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
     
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
-    --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
-    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.7);
-    --glow-color: rgba(99, 102, 241, 0.25);
-    --card-glow: 0 0 30px rgba(99, 102, 241, 0.08);
+    --shadow-sm: 0 2px 10px rgba(5, 8, 22, 0.55);
+    --shadow-md: 0 12px 32px rgba(5, 8, 22, 0.65);
+    --shadow-lg: 0 22px 54px rgba(5, 8, 22, 0.78);
+    --glow-color: rgba(37, 99, 235, 0.16);
+    --card-glow: 0 0 32px rgba(124, 58, 237, 0.1);
 }
 
 /* Base Reset & Core Styles */
@@ -108,6 +108,156 @@ main {
 }
 */
 
+/* =====================================================
+   NEXUS-INSPIRED MULTI-LAYER ANIMATED BACKGROUND
+===================================================== */
+
+.nexus-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Layer 1: Deep Navy Base with Subtle Gradient Drift */
+.nexus-base {
+    position: absolute;
+    inset: -10%;
+    background: radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(124, 58, 237, 0.14) 0%, transparent 50%),
+                #f8fafc;
+    background-size: 160% 160%;
+    animation: nexusBaseFlow 24s ease-in-out infinite alternate;
+    transition: background 0.5s ease;
+}
+
+body.dark .nexus-base {
+    background: radial-gradient(circle at 22% 18%, rgba(37, 99, 235, 0.18) 0%, transparent 48%),
+                radial-gradient(circle at 78% 82%, rgba(124, 58, 237, 0.18) 0%, transparent 52%),
+                linear-gradient(145deg, #050816 0%, #080d22 50%, #050816 100%);
+    background-size: 160% 160%;
+}
+
+@keyframes nexusBaseFlow {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* Layer 2: Large Organic Morphing Gradient Shapes */
+.nexus-blob {
+    position: absolute;
+    border-radius: 42% 58% 65% 35% / 45% 38% 62% 55%;
+    filter: blur(85px);
+    opacity: 0.2;
+    will-change: transform, border-radius;
+    mix-blend-mode: normal;
+}
+
+body.dark .nexus-blob {
+    opacity: 0.34;
+}
+
+.nexus-blob-1 {
+    width: 580px;
+    height: 540px;
+    top: -12%;
+    left: -8%;
+    background: radial-gradient(circle at 35% 35%, #60A5FA 0%, #2563EB 48%, rgba(37, 99, 235, 0) 78%);
+    animation: nexusDrift1 22s ease-in-out infinite alternate,
+               nexusMorph 16s ease-in-out infinite alternate;
+}
+
+.nexus-blob-2 {
+    width: 640px;
+    height: 600px;
+    bottom: -16%;
+    right: -10%;
+    background: radial-gradient(circle at 60% 45%, #7C3AED 0%, #2563EB 55%, rgba(124, 58, 237, 0) 80%);
+    animation: nexusDrift2 26s ease-in-out infinite alternate,
+               nexusMorph 20s ease-in-out infinite alternate-reverse;
+}
+
+.nexus-blob-3 {
+    width: 480px;
+    height: 460px;
+    top: 38%;
+    left: 42%;
+    background: radial-gradient(circle at 50% 50%, rgba(96, 165, 250, 0.85) 0%, rgba(124, 58, 237, 0.65) 45%, rgba(5, 8, 22, 0) 76%);
+    opacity: 0.14;
+    animation: nexusDrift3 28s ease-in-out infinite alternate,
+               nexusMorph 18s ease-in-out infinite alternate;
+}
+
+body.dark .nexus-blob-3 {
+    opacity: 0.24;
+}
+
+@keyframes nexusMorph {
+    0% {
+        border-radius: 42% 58% 65% 35% / 45% 38% 62% 55%;
+    }
+    50% {
+        border-radius: 62% 38% 44% 56% / 58% 64% 36% 42%;
+    }
+    100% {
+        border-radius: 35% 65% 52% 48% / 40% 55% 45% 60%;
+    }
+}
+
+@keyframes nexusDrift1 {
+    0% {
+        transform: translate3d(var(--nx-px, 0px), var(--nx-py, 0px), 0) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translate3d(calc(8vw + var(--nx-px, 0px)), calc(6vh + var(--nx-py, 0px)), 0) rotate(18deg) scale(1.08);
+    }
+    100% {
+        transform: translate3d(calc(3vw + var(--nx-px, 0px)), calc(12vh + var(--nx-py, 0px)), 0) rotate(-10deg) scale(0.96);
+    }
+}
+
+@keyframes nexusDrift2 {
+    0% {
+        transform: translate3d(calc(-1 * var(--nx-px, 0px)), calc(-1 * var(--nx-py, 0px)), 0) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translate3d(calc(-8vw - var(--nx-px, 0px)), calc(-7vh - var(--nx-py, 0px)), 0) rotate(-16deg) scale(1.07);
+    }
+    100% {
+        transform: translate3d(calc(-4vw - var(--nx-px, 0px)), calc(-12vh - var(--nx-py, 0px)), 0) rotate(12deg) scale(0.95);
+    }
+}
+
+@keyframes nexusDrift3 {
+    0% {
+        transform: translate3d(calc(-50% + var(--nx-px, 0px) * 0.6), calc(-50% + var(--nx-py, 0px) * 0.6), 0) scale(0.95);
+    }
+    50% {
+        transform: translate3d(calc(-42% + var(--nx-px, 0px) * 0.6), calc(-56% + var(--nx-py, 0px) * 0.6), 0) scale(1.1);
+    }
+    100% {
+        transform: translate3d(calc(-58% + var(--nx-px, 0px) * 0.6), calc(-44% + var(--nx-py, 0px) * 0.6), 0) scale(1);
+    }
+}
+
+/* Layer 3: Soft Radial Ambient Lighting */
+.nexus-ambient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(96, 165, 250, 0.14), transparent 70%),
+                radial-gradient(ellipse 55% 40% at 85% 35%, rgba(124, 58, 237, 0.12), transparent 68%);
+    opacity: 0.7;
+}
+
+body.dark .nexus-ambient {
+    background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(96, 165, 250, 0.16), transparent 70%),
+                radial-gradient(ellipse 55% 40% at 85% 35%, rgba(124, 58, 237, 0.15), transparent 68%);
+    opacity: 0.9;
+}
+
 /* Mouse spotlight glow container */
 .mouse-glow {
     position: fixed;
@@ -118,11 +268,11 @@ main {
     pointer-events: none;
     z-index: 1;
     background: radial-gradient(
-        600px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+        620px circle at var(--mouse-x, 50vw) var(--mouse-y, 35vh),
         var(--glow-color),
-        transparent 80%
+        transparent 75%
     );
-    opacity: 0.8;
+    opacity: 0.85;
     transition: opacity 0.5s ease;
 }
 
@@ -155,7 +305,7 @@ main {
 
 /* Fallback calculation check */
 body.dark .navbar {
-    background-color: rgba(3, 7, 18, 0.75);
+    background-color: rgba(5, 8, 22, 0.78);
 }
 body:not(.dark) .navbar {
     background-color: rgba(248, 250, 252, 0.75);
@@ -1382,7 +1532,26 @@ footer {
     }
 
     body.dark .nav-links {
-        background: rgba(3, 7, 18, 0.96);
+        background: rgba(5, 8, 22, 0.96);
+    }
+
+    /* Mobile Nexus Background Simplification */
+    .nexus-blob {
+        filter: blur(55px);
+    }
+    .nexus-blob-1 {
+        width: 340px;
+        height: 320px;
+    }
+    .nexus-blob-2 {
+        width: 360px;
+        height: 340px;
+    }
+    .nexus-blob-3 {
+        display: none;
+    }
+    .mouse-glow {
+        display: none;
     }
     
     .nav-links.active {
@@ -1472,7 +1641,7 @@ footer {
 
 /* Reduced Motion Support */
 @media (prefers-reduced-motion: reduce) {
-    .shape, .hero-badge, .scroll-down, .typed-cursor {
+    .nexus-base, .nexus-blob, .shape, .hero-badge, .scroll-down, .typed-cursor {
         animation: none !important;
     }
     .reveal {

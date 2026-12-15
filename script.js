@@ -133,22 +133,55 @@ function initMobileNav() {
 }
 
 /* =====================================================
-   MOUSE SPOTLIGHT GLOW BACKGROUND
+   MOUSE SPOTLIGHT GLOW & GENTLE PARALLAX (DESKTOP ONLY)
 ===================================================== */
 function initMouseGlow() {
     const mouseGlow = document.getElementById("mouseGlow");
-    if (!mouseGlow) return;
+    const nexusBg = document.getElementById("nexusBg");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const supportsHover = window.matchMedia("(hover: hover)").matches;
 
-    if (window.matchMedia("(hover: hover)").matches) {
-        window.addEventListener("mousemove", (e) => {
+    if (!supportsHover || window.innerWidth < 768) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let parallaxRaf = null;
+
+    const updateParallax = () => {
+        currentX += (targetX - currentX) * 0.06;
+        currentY += (targetY - currentY) * 0.06;
+        if (nexusBg) {
+            nexusBg.style.setProperty("--nx-px", `${currentX.toFixed(2)}px`);
+            nexusBg.style.setProperty("--nx-py", `${currentY.toFixed(2)}px`);
+        }
+        if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+            parallaxRaf = requestAnimationFrame(updateParallax);
+        } else {
+            parallaxRaf = null;
+        }
+    };
+
+    window.addEventListener("mousemove", (e) => {
+        if (mouseGlow) {
             mouseGlow.style.setProperty("--mouse-x", `${e.clientX}px`);
             mouseGlow.style.setProperty("--mouse-y", `${e.clientY}px`);
-        }, { passive: true });
-    }
+        }
+        if (nexusBg && !prefersReducedMotion && window.innerWidth >= 768) {
+            const normX = (e.clientX / window.innerWidth) - 0.5;
+            const normY = (e.clientY / window.innerHeight) - 0.5;
+            targetX = normX * 28;
+            targetY = normY * 22;
+            if (!parallaxRaf) {
+                parallaxRaf = requestAnimationFrame(updateParallax);
+            }
+        }
+    }, { passive: true });
 }
 
 /* =====================================================
-   SUBTLE EXECUTIVE CONSTELLATION BACKGROUND
+   NEXUS FLOATING LIGHT PARTICLES (LAYER 4)
 ===================================================== */
 function initConstellationBackground() {
     const canvas = document.getElementById("particleCanvas");
@@ -160,22 +193,24 @@ function initConstellationBackground() {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let nodes = [];
+    let particles = [];
     let animId = null;
-    const mouse = { x: null, y: null, radius: 140 };
 
-    function createNodes() {
-        const area = width * height;
-        const count = Math.min(75, Math.max(28, Math.floor(area / 22000)));
-        nodes = [];
+    function createParticles() {
+        const isMobile = width < 768;
+        const count = isMobile ? 16 : Math.min(38, Math.max(20, Math.floor((width * height) / 42000)));
+        const palette = ["#2563EB", "#60A5FA", "#7C3AED"];
+        particles = [];
         for (let i = 0; i < count; i++) {
-            nodes.push({
+            particles.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.42,
-                vy: (Math.random() - 0.5) * 0.42,
-                r: Math.random() * 1.6 + 1.0,
-                accent: i % 3 === 0
+                vy: -(Math.random() * 0.25 + 0.08),
+                vx: (Math.random() - 0.5) * 0.14,
+                r: Math.random() * 1.8 + 0.8,
+                alpha: Math.random() * 0.45 + 0.2,
+                phase: Math.random() * Math.PI * 2,
+                color: palette[i % palette.length]
             });
         }
     }
@@ -189,59 +224,38 @@ function initConstellationBackground() {
         canvas.style.width = `${width}px`;
         canvas.style.height = `${height}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        createNodes();
+        createParticles();
     }
 
     function drawFrame() {
         ctx.clearRect(0, 0, width, height);
         const isDark = document.body.classList.contains("dark");
-        const nodePrimary = isDark ? "rgba(99, 102, 241, 0.55)" : "rgba(79, 70, 229, 0.38)";
-        const nodeSecondary = isDark ? "rgba(6, 182, 212, 0.55)" : "rgba(8, 145, 178, 0.38)";
-        const linkBase = isDark ? "99, 102, 241" : "79, 70, 229";
-        const maxDist = width < 768 ? 105 : 135;
+        const baseScale = isDark ? 1.0 : 0.65;
 
-        for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
 
             if (!prefersReducedMotion) {
-                n.x += n.vx;
-                n.y += n.vy;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.phase += 0.015;
 
-                if (n.x < 0 || n.x > width) n.vx *= -1;
-                if (n.y < 0 || n.y > height) n.vy *= -1;
-
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = mouse.x - n.x;
-                    const dy = mouse.y - n.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist > 0 && dist < mouse.radius) {
-                        const force = (mouse.radius - dist) / mouse.radius;
-                        n.x -= (dx / dist) * force * 0.65;
-                        n.y -= (dy / dist) * force * 0.65;
-                    }
+                if (p.y < -10) {
+                    p.y = height + 10;
+                    p.x = Math.random() * width;
                 }
+                if (p.x < -10) p.x = width + 10;
+                if (p.x > width + 10) p.x = -10;
             }
 
-            ctx.fillStyle = n.accent ? nodeSecondary : nodePrimary;
+            const pulse = 0.7 + 0.3 * Math.sin(p.phase);
+            ctx.save();
+            ctx.globalAlpha = p.alpha * pulse * baseScale;
+            ctx.fillStyle = p.color;
             ctx.beginPath();
-            ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fill();
-
-            for (let j = i + 1; j < nodes.length; j++) {
-                const m = nodes[j];
-                const dx = n.x - m.x;
-                const dy = n.y - m.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < maxDist) {
-                    const alpha = (1 - dist / maxDist) * (isDark ? 0.16 : 0.12);
-                    ctx.strokeStyle = `rgba(${linkBase}, ${alpha.toFixed(3)})`;
-                    ctx.lineWidth = 0.85;
-                    ctx.beginPath();
-                    ctx.moveTo(n.x, n.y);
-                    ctx.lineTo(m.x, m.y);
-                    ctx.stroke();
-                }
-            }
+            ctx.restore();
         }
 
         if (!prefersReducedMotion) {
@@ -252,16 +266,6 @@ function initConstellationBackground() {
     window.addEventListener("resize", () => {
         resize();
         if (prefersReducedMotion) drawFrame();
-    });
-
-    window.addEventListener("mousemove", (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-    }, { passive: true });
-
-    window.addEventListener("mouseleave", () => {
-        mouse.x = null;
-        mouse.y = null;
     });
 
     document.addEventListener("visibilitychange", () => {
