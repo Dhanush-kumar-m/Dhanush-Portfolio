@@ -108,62 +108,6 @@ main {
 }
 */
 
-/* =====================================================
-   CUSTOM CURSOR & MOUSE GLOW
-===================================================== */
-
-.cursor-dot {
-    width: 8px;
-    height: 8px;
-    background-color: var(--secondary);
-    position: fixed;
-    top: 0;
-    left: 0;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    z-index: 10000;
-    pointer-events: none;
-    transition: width 0.2s, height 0.2s, background-color 0.2s;
-    mix-blend-mode: difference;
-    display: none;
-}
-
-.cursor-outline {
-    width: 40px;
-    height: 40px;
-    border: 2px solid var(--primary);
-    position: fixed;
-    top: 0;
-    left: 0;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    z-index: 9999;
-    pointer-events: none;
-    transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-                height 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
-                border-color 0.3s, background-color 0.3s;
-    display: none;
-}
-
-body.custom-cursor-active .cursor-dot,
-body.custom-cursor-active .cursor-outline {
-    display: block;
-}
-
-/* Cursor Hover states */
-.cursor-hover .cursor-dot {
-    width: 12px;
-    height: 12px;
-    background-color: var(--accent);
-}
-
-.cursor-hover .cursor-outline {
-    width: 60px;
-    height: 60px;
-    border-color: var(--accent);
-    background-color: rgba(217, 70, 239, 0.1);
-}
-
 /* Mouse spotlight glow container */
 .mouse-glow {
     position: fixed;
@@ -623,12 +567,11 @@ section h2::after {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     padding: 40px;
-    box-shadow: var(--shadow-md);
+    box-shadow: var(--shadow-md), var(--card-glow);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     max-width: 900px;
     margin: 0 auto;
-    box-shadow: var(--card-glow);
 }
 
 .about-text p {
@@ -683,8 +626,7 @@ section h2::after {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     padding: 35px;
-    box-shadow: var(--shadow-md);
-    box-shadow: var(--card-glow);
+    box-shadow: var(--shadow-md), var(--card-glow);
     backdrop-filter: blur(12px);
     transition: var(--transition-smooth);
 }
@@ -761,8 +703,7 @@ section h2::after {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     padding: 35px;
-    box-shadow: var(--shadow-md);
-    box-shadow: var(--card-glow);
+    box-shadow: var(--shadow-md), var(--card-glow);
     backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
@@ -848,6 +789,8 @@ section h2::after {
 
 .project-links {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 15px;
     border-top: 1px solid var(--border-color);
     padding-top: 20px;
@@ -866,15 +809,6 @@ section h2::after {
 
 .project-links a:hover {
     color: var(--primary);
-}
-
-.project-links a.demo-link {
-    color: var(--secondary);
-    margin-left: auto;
-}
-
-.project-links a.demo-link:hover {
-    color: var(--accent);
 }
 
 /* =====================================================
@@ -931,8 +865,7 @@ section h2::after {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     padding: 30px;
-    box-shadow: var(--shadow-sm);
-    box-shadow: var(--card-glow);
+    box-shadow: var(--shadow-sm), var(--card-glow);
     backdrop-filter: blur(12px);
     transition: var(--transition-smooth);
 }
@@ -994,8 +927,7 @@ section h2::after {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     padding: 30px;
-    box-shadow: var(--shadow-sm);
-    box-shadow: var(--card-glow);
+    box-shadow: var(--shadow-sm), var(--card-glow);
     backdrop-filter: blur(12px);
     display: flex;
     flex-direction: column;
@@ -1085,8 +1017,7 @@ section h2::after {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     padding: 50px;
-    box-shadow: var(--shadow-md);
-    box-shadow: var(--card-glow);
+    box-shadow: var(--shadow-md), var(--card-glow);
     backdrop-filter: blur(12px);
 }
 
@@ -1304,250 +1235,103 @@ footer {
 }
 
 /* =====================================================
-   CHATBOT WIDGET
+   DIRECT HR CTA & FLOATING EMAIL BUTTON
 ===================================================== */
 
-/* Chatbot Trigger Button */
-#chatToggle {
-    position: fixed;
-    right: 30px;
-    bottom: 30px;
-    width: 60px;
-    height: 60px;
-    border: none;
-    border-radius: 50%;
+.hire-banner {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 50px 35px;
+    text-align: center;
+    box-shadow: var(--shadow-md), var(--card-glow);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.hire-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 50px;
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--success);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.hire-banner h2 {
+    margin-bottom: 16px;
+}
+
+.hire-banner h2::after {
+    margin: 12px auto 0 auto;
+}
+
+.hire-banner p {
+    max-width: 680px;
+    margin: 0 auto 28px auto;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.hire-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.copy-inline-btn {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--primary);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
     cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.copy-inline-btn:hover,
+.copy-inline-btn.copied,
+#copyEmailBtn.copied {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+#emailFloatBtn {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
     color: white;
-    font-size: 1.6rem;
+    font-size: 1.35rem;
     background: var(--primary-gradient);
     box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
     z-index: 998;
     display: flex;
     justify-content: center;
     align-items: center;
+    text-decoration: none;
     transition: var(--transition-smooth);
-    animation: floatingToggle 3s infinite ease-in-out;
 }
 
-@keyframes floatingToggle {
-    0%, 100% {
-        transform: translateY(0) scale(1);
-    }
-    50% {
-        transform: translateY(-8px) scale(1.05);
-        box-shadow: 0 18px 30px rgba(99, 102, 241, 0.55);
-    }
-}
-
-#chatToggle:hover {
-    transform: scale(1.1);
-}
-
-/* Chatbot Body Window */
-#chatbot {
-    position: fixed;
-    right: 30px;
-    bottom: 110px;
-    width: 380px;
-    height: 580px;
-    display: none;
-    flex-direction: column;
-    background: var(--bg-card);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--shadow-lg);
-    z-index: 998;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: var(--card-glow);
-    animation: chatOpen 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-@keyframes chatOpen {
-    from {
-        opacity: 0;
-        transform: translateY(40px) scale(0.85);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-#chat-header {
-    padding: 20px;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--primary-gradient);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.chat-header-info {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.chat-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.2);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.1rem;
-}
-
-.chat-header-info h4 {
-    font-size: 1.05rem;
-    font-weight: 700;
-}
-
-.chat-status {
-    font-size: 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-.status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--success);
-    display: inline-block;
-    animation: statusPulse 1.5s infinite;
-}
-
-@keyframes statusPulse {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 1; }
-}
-
-#closeChat {
-    cursor: pointer;
-    font-size: 1.1rem;
-    opacity: 0.8;
-    transition: opacity 0.2s;
-}
-
-#closeChat:hover {
-    opacity: 1;
-}
-
-#chat-body {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.bot, .user {
-    max-width: 80%;
-    padding: 12px 18px;
-    border-radius: var(--radius-md);
-    font-size: 0.92rem;
-    line-height: 1.5;
-    animation: messageIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes messageIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.bot {
-    background-color: var(--bg-secondary);
-    color: var(--text-primary);
-    align-self: flex-start;
-    border-bottom-left-radius: 4px;
-    border: 1px solid var(--border-color);
-}
-
-.user {
-    background: var(--primary-gradient);
-    color: white;
-    align-self: flex-end;
-    border-bottom-right-radius: 4px;
-    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
-}
-
-/* Suggestion Chips */
-.chat-suggestions {
-    display: flex;
-    gap: 8px;
-    padding: 12px 20px;
-    overflow-x: auto;
-    border-top: 1px solid var(--border-color);
-    background-color: var(--bg-secondary);
-}
-
-.chat-suggestions::-webkit-scrollbar {
-    height: 4px;
-}
-
-.chip {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    padding: 6px 14px;
-    border-radius: 50px;
-    cursor: pointer;
-    font-size: 0.8rem;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: var(--transition-fast);
-}
-
-.chip:hover {
-    background: var(--primary-gradient);
-    color: white;
-    border-color: transparent;
-}
-
-/* Chat Input Bar */
-#chat-input {
-    display: flex;
-    border-top: 1px solid var(--border-color);
-    background: var(--bg-card);
-}
-
-#chat-input input {
-    flex: 1;
-    padding: 18px 20px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--text-primary);
-    font-size: 0.95rem;
-}
-
-#chat-input button {
-    background: transparent;
-    border: none;
-    padding: 0 25px;
-    color: var(--primary);
-    font-size: 1.15rem;
-    cursor: pointer;
-    transition: var(--transition-fast);
-}
-
-#chat-input button:hover {
-    color: var(--secondary);
-    transform: scale(1.1);
+#emailFloatBtn:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 14px 30px rgba(99, 102, 241, 0.55);
 }
 
 /* =====================================================
@@ -1582,11 +1366,11 @@ footer {
     /* Navbar Hamburger */
     .nav-links {
         position: fixed;
-        top: 76px;
+        top: 75px;
         left: -100%;
         width: 100%;
-        height: calc(100vh - 76px);
-        background: rgba(15, 23, 42, 0.94);
+        height: calc(100vh - 75px);
+        background: rgba(248, 250, 252, 0.96);
         backdrop-filter: blur(20px);
         -webkit-backdrop-filter: blur(20px);
         flex-direction: column;
@@ -1595,6 +1379,10 @@ footer {
         gap: 30px;
         transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         border-top: 1px solid var(--border-color);
+    }
+
+    body.dark .nav-links {
+        background: rgba(3, 7, 18, 0.96);
     }
     
     .nav-links.active {
@@ -1648,12 +1436,9 @@ footer {
         font-size: 2.2rem;
         margin-bottom: 40px;
     }
-    
-    #chatbot {
-        width: 90%;
-        right: 5%;
-        bottom: 100px;
-        height: 500px;
+
+    .hire-banner {
+        padding: 35px 20px;
     }
 }
 
@@ -1685,43 +1470,15 @@ footer {
     }
 }
 
-/* =====================================================
-   CHATBOT TYPING DOTS ANIMATION
-===================================================== */
-.typing-bubble {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 5px;
-    padding: 12px 18px;
-    min-width: 60px;
-    width: fit-content;
-}
-
-.typing-bubble .dot {
-    width: 6px;
-    height: 6px;
-    background-color: var(--text-muted);
-    border-radius: 50%;
-    display: inline-block;
-    animation: bounce 1.4s infinite ease-in-out both;
-}
-
-.typing-bubble .dot:nth-child(1) {
-    animation-delay: -0.32s;
-}
-
-.typing-bubble .dot:nth-child(2) {
-    animation-delay: -0.16s;
-}
-
-@keyframes bounce {
-    0%, 80%, 100% { 
-        transform: scale(0);
-        opacity: 0.3;
-    } 
-    40% { 
-        transform: scale(1.2);
-        opacity: 1;
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    .shape, .hero-badge, .scroll-down, .typed-cursor {
+        animation: none !important;
+    }
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
     }
 }
 
@@ -2157,22 +1914,6 @@ footer {
     
     .project-links a:hover {
         background: rgba(99, 102, 241, 0.1);
-    }
-    
-    /* Pull demo link to span full width below Code and README */
-    .project-links a.demo-link {
-        margin-left: 0;
-        background: var(--primary-gradient);
-        color: white !important;
-        border: none;
-    }
-    
-    .project-links a.demo-link:nth-child(3) {
-        grid-column: span 2;
-    }
-
-    .project-links a.demo-link:hover {
-        opacity: 0.9;
     }
     
     /* Maximize readability and spacing inside README modal on small screens */

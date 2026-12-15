@@ -10,9 +10,9 @@ Welcome to the repository of my professional portfolio! This is a modern, respon
 
 ## 🚀 Key Features
 
-*   **Premium Interactive UI:** Features a custom cursor, mouse spotlight glow, and dynamic scrolling animations.
-*   **Interactive Particle Background:** Built using an HTML5 Canvas particle network that moves dynamically in response to mouse interactions.
-*   **AI Chatbot Assistant:** Includes a client-side conversational AI chatbot that helps recruiters and visitors learn about my skills, experience, and projects.
+*   **Executive Interactive UI:** Features a mouse spotlight glow, smooth scroll reveal animations, and crisp card layouts.
+*   **Subtle Constellation Background:** Built with a lightweight HTML5 Canvas node-and-link network that adapts to Light/Dark mode and respects reduced-motion preferences.
+*   **Direct HR Contact & Copy-Email:** One-click direct email buttons, clipboard email copy, and a Contact page with Email, WhatsApp, and LinkedIn routing.
 *   **Dark & Light Modes:** Fully integrated toggling system with local storage persistence.
 *   **Fully Responsive Design:** Optimized for devices of all sizes (mobile, tablet, desktop).
 

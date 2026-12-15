@@ -15,14 +15,10 @@
 </head>
 <body class="dark">
 
-    <!-- Custom Cursor elements -->
-    <div class="cursor-dot" data-cursor></div>
-    <div class="cursor-outline" data-cursor-outline></div>
-    
     <!-- Mouse spotlight glow background -->
     <div class="mouse-glow" id="mouseGlow"></div>
     
-    <!-- Interactive Moving Particle Network -->
+    <!-- Subtle Executive Constellation Network -->
     <canvas id="particleCanvas"></canvas>
 
     <!-- Navigation Bar -->
@@ -67,11 +63,14 @@
                 AI-assisted solutions, and reliable software products.
             </p>
             <div class="hero-buttons">
-                <a href="./Dhanush_Resume.pdf" target="_blank" class="btn">
+                <a href="mailto:kumardhanush6494@gmail.com?subject=Hiring%20Opportunity%20-%20Dhanush%20Kumar%20M" class="btn">
+                    <i class="fas fa-envelope"></i> Email Me Directly
+                </a>
+                <a href="./Dhanush_Resume.pdf" target="_blank" class="btn secondary-btn">
                     <i class="fas fa-file-download"></i> Download Resume
                 </a>
                 <a href="contact.html" class="btn secondary-btn">
-                    Contact Me <i class="fas fa-arrow-right"></i>
+                    Contact Page <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
         </div>
@@ -515,6 +514,29 @@
                 </div>
             </div>
         </section>
+        <!-- Direct HR Contact Section -->
+        <section id="direct-hire" class="reveal">
+            <div class="hire-banner">
+                <span class="hire-badge"><i class="fas fa-briefcase"></i> Open to Immediate Joining • Bangalore &amp; Relocation</span>
+                <h2>Interested in Hiring Me?</h2>
+                <p>
+                    Available for <strong>Software Engineer</strong>, <strong>Full-Stack Developer</strong>,
+                    <strong>Software Testing / IT</strong>, and <strong>Customer Support (Voice &amp; Non-Voice)</strong> roles.
+                    Reach out in one click—no forms required.
+                </p>
+                <div class="hire-actions">
+                    <a href="mailto:kumardhanush6494@gmail.com?subject=Interview%20Invitation%20-%20Dhanush%20Kumar%20M" class="btn">
+                        <i class="fas fa-paper-plane"></i> Send Direct Email
+                    </a>
+                    <button type="button" class="btn secondary-btn" id="copyEmailBtn" data-email="kumardhanush6494@gmail.com">
+                        <i class="far fa-copy"></i> <span>Copy: kumardhanush6494@gmail.com</span>
+                    </button>
+                    <a href="tel:+918637431104" class="btn secondary-btn">
+                        <i class="fas fa-phone"></i> +91 86374 31104
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -529,45 +551,10 @@
         </div>
     </footer>
 
-    <!-- Chat Bot Interface -->
-    <button id="chatToggle" aria-label="Open Chatbot Assistant">
-        <i class="fas fa-comment-dots"></i>
-    </button>
-
-    <div id="chatbot">
-        <div id="chat-header">
-            <div class="chat-header-info">
-                <div class="chat-avatar"><i class="fas fa-robot"></i></div>
-                <div>
-                    <h4>Portfolio Assistant</h4>
-                    <span class="chat-status"><span class="status-dot"></span> Online</span>
-                </div>
-            </div>
-            <span id="closeChat"><i class="fas fa-times"></i></span>
-        </div>
-        
-        <div id="chat-body">
-            <div class="bot">
-                👋 Welcome to Dhanush Kumar's Portfolio. 
-                <br><br>
-                How can I help you today? Feel free to ask about his skills, experience, projects, or select a quick option below!
-            </div>
-        </div>
-        
-        <div class="chat-suggestions">
-            <button class="chip" onclick="sendSuggested('About')">About</button>
-            <button class="chip" onclick="sendSuggested('Skills')">Skills</button>
-            <button class="chip" onclick="sendSuggested('Projects')">Projects</button>
-            <button class="chip" onclick="sendSuggested('Contact')">Contact</button>
-        </div>
-
-        <div id="chat-input">
-            <input type="text" id="userInput" placeholder="Ask me anything..." autocomplete="off">
-            <button onclick="sendMessage()">
-                <i class="fas fa-paper-plane"></i>
-            </button>
-        </div>
-    </div>
+    <!-- Floating Direct Email Button -->
+    <a id="emailFloatBtn" href="mailto:kumardhanush6494@gmail.com?subject=Hiring%20Opportunity%20-%20Dhanush%20Kumar%20M" aria-label="Email Dhanush Directly" title="Email kumardhanush6494@gmail.com">
+        <i class="fas fa-envelope"></i>
+    </a>
 
     <!-- README Modal -->
     <div id="readmeModal" class="modal">
