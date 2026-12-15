@@ -191,26 +191,30 @@ function initConstellationBackground() {
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const supportsHover = window.matchMedia("(hover: hover)").matches;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let particles = [];
+    let pointers = [];
     let animId = null;
+    const cursor = { x: null, y: null };
 
-    function createParticles() {
+    function createPointers() {
         const isMobile = width < 768;
-        const count = isMobile ? 16 : Math.min(38, Math.max(20, Math.floor((width * height) / 42000)));
-        const palette = ["#2563EB", "#60A5FA", "#7C3AED"];
-        particles = [];
+        const count = isMobile ? 22 : Math.min(54, Math.max(28, Math.floor((width * height) / 28000)));
+        const speed = isMobile ? 0.34 : 0.45;
+        const paletteDark = ["#00e5ff", "#0099ff", "#38bdf8"];
+        const paletteLight = ["#0284c7", "#06b6d4", "#0ea5e9"];
+        pointers = [];
         for (let i = 0; i < count; i++) {
-            particles.push({
+            pointers.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                vy: -(Math.random() * 0.25 + 0.08),
-                vx: (Math.random() - 0.5) * 0.14,
-                r: Math.random() * 1.8 + 0.8,
-                alpha: Math.random() * 0.45 + 0.2,
-                phase: Math.random() * Math.PI * 2,
-                color: palette[i % palette.length]
+                vx: (Math.random() - 0.5) * speed * 2,
+                vy: (Math.random() - 0.5) * speed * 2,
+                r: Math.random() * 1.4 + 1.2,
+                colorIdx: i % 3,
+                darkPalette: paletteDark,
+                lightPalette: paletteLight
             });
         }
     }
@@ -226,43 +230,95 @@ function initConstellationBackground() {
         canvas.style.height = `${height}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         if (forceRecreate || Math.abs(width - prevWidth) > 40) {
-            createParticles();
+            createPointers();
         }
     }
 
     function drawFrame() {
         ctx.clearRect(0, 0, width, height);
         const isDark = document.body.classList.contains("dark");
-        const baseScale = isDark ? 0.72 : 0.48;
+        const isMobile = width < 768;
+        const maxDist = isMobile ? 105 : 140;
+        const maxDistSq = maxDist * maxDist;
+        const lineRgb = isDark ? "0, 229, 255" : "2, 132, 199";
 
-        for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
+        for (let i = 0; i < pointers.length; i++) {
+            const p = pointers[i];
 
             if (!prefersReducedMotion) {
                 p.x += p.vx;
                 p.y += p.vy;
-                p.phase += 0.014;
 
-                if (p.y < -10) {
-                    p.y = height + 10;
-                    p.x = Math.random() * width;
+                if (p.x <= 0 || p.x >= width) {
+                    p.vx *= -1;
+                    p.x = Math.max(0, Math.min(width, p.x));
                 }
-                if (p.x < -10) p.x = width + 10;
-                if (p.x > width + 10) p.x = -10;
+                if (p.y <= 0 || p.y >= height) {
+                    p.vy *= -1;
+                    p.y = Math.max(0, Math.min(height, p.y));
+                }
             }
 
-            const pulse = 0.72 + 0.28 * Math.sin(p.phase);
-            ctx.globalAlpha = p.alpha * pulse * baseScale;
-            ctx.fillStyle = p.color;
+            // Draw glowing electric cyan / neon blue pointer dot
+            ctx.globalAlpha = isDark ? 0.78 : 0.52;
+            ctx.fillStyle = isDark ? p.darkPalette[p.colorIdx] : p.lightPalette[p.colorIdx];
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fill();
+
+            // Connect nearby moving pointers
+            for (let j = i + 1; j < pointers.length; j++) {
+                const q = pointers[j];
+                const dx = p.x - q.x;
+                const dy = p.y - q.y;
+                const distSq = dx * dx + dy * dy;
+                if (distSq < maxDistSq) {
+                    const ratio = 1 - Math.sqrt(distSq) / maxDist;
+                    ctx.globalAlpha = ratio * (isDark ? 0.24 : 0.16);
+                    ctx.strokeStyle = `rgb(${lineRgb})`;
+                    ctx.lineWidth = 0.85;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(q.x, q.y);
+                    ctx.stroke();
+                }
+            }
+
+            // Connect to desktop cursor pointer cleanly
+            if (supportsHover && !isMobile && cursor.x !== null && cursor.y !== null) {
+                const cdx = p.x - cursor.x;
+                const cdy = p.y - cursor.y;
+                const cDistSq = cdx * cdx + cdy * cdy;
+                const cMax = 165;
+                if (cDistSq < cMax * cMax) {
+                    const ratio = 1 - Math.sqrt(cDistSq) / cMax;
+                    ctx.globalAlpha = ratio * (isDark ? 0.42 : 0.25);
+                    ctx.strokeStyle = isDark ? "#0099ff" : "#0284c7";
+                    ctx.lineWidth = 1.0;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(cursor.x, cursor.y);
+                    ctx.stroke();
+                }
+            }
         }
         ctx.globalAlpha = 1;
 
         if (!prefersReducedMotion) {
             animId = requestAnimationFrame(drawFrame);
         }
+    }
+
+    if (supportsHover) {
+        window.addEventListener("mousemove", (e) => {
+            cursor.x = e.clientX;
+            cursor.y = e.clientY;
+        }, { passive: true });
+
+        window.addEventListener("mouseleave", () => {
+            cursor.x = null;
+            cursor.y = null;
+        });
     }
 
     window.addEventListener("resize", () => {
@@ -279,7 +335,7 @@ function initConstellationBackground() {
         }
     });
 
-    resize();
+    resize(true);
     drawFrame();
 }
 
