@@ -32,12 +32,6 @@ function initTypewriter() {
     const typingElement = document.getElementById("typing");
     if (!typingElement) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) {
-        typingElement.textContent = roles[0];
-        return;
-    }
-
     function type() {
         const currentRole = roles[roleIndex];
 
@@ -138,7 +132,6 @@ function initMobileNav() {
 function initMouseGlow() {
     const mouseGlow = document.getElementById("mouseGlow");
     const nexusBg = document.getElementById("nexusBg");
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const supportsHover = window.matchMedia("(hover: hover)").matches;
 
     if (!supportsHover || window.innerWidth < 768) return;
@@ -168,7 +161,7 @@ function initMouseGlow() {
             mouseGlow.style.setProperty("--mouse-x", `${e.clientX}px`);
             mouseGlow.style.setProperty("--mouse-y", `${e.clientY}px`);
         }
-        if (nexusBg && !prefersReducedMotion && window.innerWidth >= 768) {
+        if (nexusBg && window.innerWidth >= 768) {
             const normX = (e.clientX / window.innerWidth) - 0.5;
             const normY = (e.clientY / window.innerHeight) - 0.5;
             targetX = normX * 28;
@@ -190,7 +183,6 @@ function initConstellationBackground() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const supportsHover = window.matchMedia("(hover: hover)").matches;
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -200,18 +192,20 @@ function initConstellationBackground() {
 
     function createPointers() {
         const isMobile = width < 768;
-        const count = isMobile ? 22 : Math.min(54, Math.max(28, Math.floor((width * height) / 28000)));
-        const speed = isMobile ? 0.34 : 0.45;
-        const paletteDark = ["#00e5ff", "#0099ff", "#38bdf8"];
+        const count = isMobile ? 24 : Math.min(60, Math.max(32, Math.floor((width * height) / 24000)));
+        const speed = isMobile ? 0.55 : 0.8;
+        const paletteDark = ["#00f0ff", "#00a3ff", "#38bdf8"];
         const paletteLight = ["#0284c7", "#06b6d4", "#0ea5e9"];
         pointers = [];
         for (let i = 0; i < count; i++) {
+            const vx = (Math.random() - 0.5) * speed * 2;
+            const vy = (Math.random() - 0.5) * speed * 2;
             pointers.push({
                 x: Math.random() * width,
                 y: Math.random() * height,
-                vx: (Math.random() - 0.5) * speed * 2,
-                vy: (Math.random() - 0.5) * speed * 2,
-                r: Math.random() * 1.4 + 1.2,
+                vx: Math.abs(vx) < 0.2 ? (vx < 0 ? -0.35 : 0.35) : vx,
+                vy: Math.abs(vy) < 0.2 ? (vy < 0 ? -0.35 : 0.35) : vy,
+                r: Math.random() * 1.4 + 1.6,
                 colorIdx: i % 3,
                 darkPalette: paletteDark,
                 lightPalette: paletteLight
@@ -238,29 +232,27 @@ function initConstellationBackground() {
         ctx.clearRect(0, 0, width, height);
         const isDark = document.body.classList.contains("dark");
         const isMobile = width < 768;
-        const maxDist = isMobile ? 105 : 140;
+        const maxDist = isMobile ? 115 : 155;
         const maxDistSq = maxDist * maxDist;
-        const lineRgb = isDark ? "0, 229, 255" : "2, 132, 199";
+        const lineRgb = isDark ? "0, 240, 255" : "2, 132, 199";
 
         for (let i = 0; i < pointers.length; i++) {
             const p = pointers[i];
 
-            if (!prefersReducedMotion) {
-                p.x += p.vx;
-                p.y += p.vy;
+            p.x += p.vx;
+            p.y += p.vy;
 
-                if (p.x <= 0 || p.x >= width) {
-                    p.vx *= -1;
-                    p.x = Math.max(0, Math.min(width, p.x));
-                }
-                if (p.y <= 0 || p.y >= height) {
-                    p.vy *= -1;
-                    p.y = Math.max(0, Math.min(height, p.y));
-                }
+            if (p.x <= 0 || p.x >= width) {
+                p.vx *= -1;
+                p.x = Math.max(0, Math.min(width, p.x));
+            }
+            if (p.y <= 0 || p.y >= height) {
+                p.vy *= -1;
+                p.y = Math.max(0, Math.min(height, p.y));
             }
 
             // Draw glowing electric cyan / neon blue pointer dot
-            ctx.globalAlpha = isDark ? 0.78 : 0.52;
+            ctx.globalAlpha = isDark ? 0.9 : 0.6;
             ctx.fillStyle = isDark ? p.darkPalette[p.colorIdx] : p.lightPalette[p.colorIdx];
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -274,9 +266,9 @@ function initConstellationBackground() {
                 const distSq = dx * dx + dy * dy;
                 if (distSq < maxDistSq) {
                     const ratio = 1 - Math.sqrt(distSq) / maxDist;
-                    ctx.globalAlpha = ratio * (isDark ? 0.24 : 0.16);
+                    ctx.globalAlpha = ratio * (isDark ? 0.34 : 0.2);
                     ctx.strokeStyle = `rgb(${lineRgb})`;
-                    ctx.lineWidth = 0.85;
+                    ctx.lineWidth = 0.95;
                     ctx.beginPath();
                     ctx.moveTo(p.x, p.y);
                     ctx.lineTo(q.x, q.y);
@@ -289,12 +281,12 @@ function initConstellationBackground() {
                 const cdx = p.x - cursor.x;
                 const cdy = p.y - cursor.y;
                 const cDistSq = cdx * cdx + cdy * cdy;
-                const cMax = 165;
+                const cMax = 180;
                 if (cDistSq < cMax * cMax) {
                     const ratio = 1 - Math.sqrt(cDistSq) / cMax;
-                    ctx.globalAlpha = ratio * (isDark ? 0.42 : 0.25);
-                    ctx.strokeStyle = isDark ? "#0099ff" : "#0284c7";
-                    ctx.lineWidth = 1.0;
+                    ctx.globalAlpha = ratio * (isDark ? 0.55 : 0.3);
+                    ctx.strokeStyle = isDark ? "#00a3ff" : "#0284c7";
+                    ctx.lineWidth = 1.1;
                     ctx.beginPath();
                     ctx.moveTo(p.x, p.y);
                     ctx.lineTo(cursor.x, cursor.y);
@@ -304,9 +296,7 @@ function initConstellationBackground() {
         }
         ctx.globalAlpha = 1;
 
-        if (!prefersReducedMotion) {
-            animId = requestAnimationFrame(drawFrame);
-        }
+        animId = requestAnimationFrame(drawFrame);
     }
 
     if (supportsHover) {
@@ -323,14 +313,13 @@ function initConstellationBackground() {
 
     window.addEventListener("resize", () => {
         resize(false);
-        if (prefersReducedMotion) drawFrame();
     });
 
     document.addEventListener("visibilitychange", () => {
         if (document.hidden && animId !== null) {
             cancelAnimationFrame(animId);
             animId = null;
-        } else if (!document.hidden && !prefersReducedMotion && animId === null) {
+        } else if (!document.hidden && animId === null) {
             animId = requestAnimationFrame(drawFrame);
         }
     });

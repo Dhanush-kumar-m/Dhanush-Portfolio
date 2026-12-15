@@ -1572,11 +1572,8 @@ footer {
     }
 }
 
-/* Reduced Motion Support */
+/* Reduced Motion Support for Scroll Reveal */
 @media (prefers-reduced-motion: reduce) {
-    .nexus-aurora, .hero-badge, .scroll-down, .typed-cursor {
-        animation: none !important;
-    }
     .reveal {
         opacity: 1 !important;
         transform: none !important;
