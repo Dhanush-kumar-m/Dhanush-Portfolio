@@ -2,8 +2,6 @@
 
 > An AI-powered placement preparation platform designed to help students master aptitude, coding challenges, company-specific hiring rounds, resume scoring, and mock interviews with structured learning paths and real-time performance analytics.
 
-> **Live Application:** [https://career-bridge-ai-chi.vercel.app/](https://career-bridge-ai-chi.vercel.app/)
-
 ---
 
 # 📖 Project Overview
@@ -69,7 +67,7 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ---
 
-# 🔗 Deployment
+# 🔗 Repository
 
-Live deployment hosted on Vercel:
-[https://career-bridge-ai-chi.vercel.app/](https://career-bridge-ai-chi.vercel.app/)
+View the source code on GitHub:
+[https://github.com/Dhanush-kumar-m/CareerBridge-AI](https://github.com/Dhanush-kumar-m/CareerBridge-AI)

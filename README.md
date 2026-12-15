@@ -1,8 +1,8 @@
-# Dhanush Kumar M | Software Engineer & Full-Stack Developer
+# Dhanush Kumar M | 2026 B.E. CSE Graduate • Full-Stack & AI Developer
 
-Welcome to the repository of my professional portfolio! This is a modern, responsive, and highly interactive portfolio website showcasing my skills, experience, projects, and certifications.
+Welcome to the repository of my professional portfolio! This is a modern, responsive, and interactive portfolio website showcasing my projects, skills, work & internship experience, and certifications.
 
-🔗 **Live Link:** [https://github.com/Dhanush-kumar-m/Dhanush-Portfolio](https://github.com/Dhanush-kumar-m/Dhanush-Portfolio)
+🔗 **Repository:** [https://github.com/Dhanush-kumar-m/Dhanush-Portfolio](https://github.com/Dhanush-kumar-m/Dhanush-Portfolio)
 
 ---
 
@@ -54,13 +54,14 @@ An AI-driven branding and marketing platform that generates promotional copy, ca
 
 ## 💼 Professional Experience
 
-*   **Full Stack Development Intern** | *Infotact Solutions*
-    *   Developed core components using React.js and backend endpoints with Node.js & Express.
-    *   Designed and optimized REST APIs and managed data using MongoDB.
-*   **Web Development Intern** | *Skilled Answer Info Solutions*
-    *   Maintained code quality, resolved software bugs, and built frontend pages.
-*   **Full Stack Developer Intern** | *Nandha Info Tech*
-    *   Contributed to full stack development and collaborated using Git.
+*   **Customer Support Officer – Voice (Part-Time)** | *Fives Digital, Bangalore* (`Present`)
+    *   Handle customer voice support interactions, resolving queries clearly and professionally in English and Tamil.
+*   **Full-Stack Web Development Intern** | *Infotact Solutions, Bangalore* (`Jan 2026 – Mar 2026`)
+    *   Developed scalable web applications using React.js, Node.js, Express.js, and MongoDB, focusing on AI-powered content generation, document management, and chatbot solutions.
+*   **Web Development Intern** | *Nandha Info Tech, Coimbatore* (`Jun 2024 – Jul 2024`)
+    *   Applied core web development technologies and collaborated within a team project to deliver a functional website.
+*   **Database & Web Development Intern** | *Skilled Answer Info Tech, Bangalore* (`Dec 2022 – Jan 2023`)
+    *   Worked on MySQL database management and built a functional website using custom code and no-code tools.
 
 ---
 
