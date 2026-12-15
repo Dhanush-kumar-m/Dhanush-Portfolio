@@ -2,6 +2,8 @@
 
 Welcome to the repository of my professional portfolio! This is a modern, responsive, and interactive portfolio website showcasing my projects, skills, work & internship experience, and certifications.
 
+🔗 **Live Portfolio (Vercel):** [https://dhanush-portfolio-jet.vercel.app](https://dhanush-portfolio-jet.vercel.app)
+
 🔗 **Repository:** [https://github.com/Dhanush-kumar-m/Dhanush-Portfolio](https://github.com/Dhanush-kumar-m/Dhanush-Portfolio)
 
 ---
