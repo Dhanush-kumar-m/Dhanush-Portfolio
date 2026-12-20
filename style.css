@@ -123,170 +123,60 @@ main, .footer, .hero {
 }
 
 /* =====================================================
-   BACKGROUND GRID, AURORA & PARTICLES
+   3D WIREFRAME WAVES BACKGROUND + STATIC CSS FALLBACK
+   Fixed behind all content, pointer-events: none
    ===================================================== */
-.bg-stage {
+.waves-bg {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-}
-
-.bg-base {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(160deg, #F8FAFC 0%, #EEF2FF 55%, #F5F3FF 100%);
+    background: linear-gradient(165deg, #F8FAFC 0%, #EEF2FF 55%, #F5F3FF 100%);
     transition: background 0.35s ease;
 }
 
-body.dark .bg-base {
-    background: #070B14;
+body.dark .waves-bg {
+    background: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(59, 130, 246, 0.1) 0%, #070B14 66%), #070B14;
 }
 
-/* =====================================================
-   FLOATING GRADIENT ORBS (4 Ambient Blurred Orbs)
-   Fixed behind all content, pointer-events: none, GPU-only
-   ===================================================== */
-.floating-orbs {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.orb {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    will-change: transform;
-    filter: blur(110px);
-    -webkit-filter: blur(110px);
-    transform: translate3d(0, 0, 0);
-}
-
-.orb-1 {
-    width: 560px;
-    height: 560px;
-    top: -12%;
-    left: -8%;
-    background: radial-gradient(circle at center, rgba(59, 130, 246, 0.9), rgba(59, 130, 246, 0.25) 55%, transparent 78%);
-    opacity: 0.22;
-    animation: orbFloat1 26s ease-in-out infinite alternate;
-}
-
-.orb-2 {
-    width: 520px;
-    height: 520px;
-    top: 4%;
-    right: -10%;
-    background: radial-gradient(circle at center, rgba(139, 92, 246, 0.9), rgba(99, 102, 241, 0.22) 55%, transparent 78%);
-    opacity: 0.2;
-    animation: orbFloat2 32s ease-in-out infinite alternate;
-}
-
-.orb-3 {
-    width: 480px;
-    height: 480px;
-    bottom: -10%;
-    left: 12%;
-    background: radial-gradient(circle at center, rgba(139, 92, 246, 0.78), rgba(59, 130, 246, 0.28) 58%, transparent 78%);
-    opacity: 0.16;
-    animation: orbFloat3 29s ease-in-out infinite alternate;
-}
-
-.orb-4 {
-    width: 600px;
-    height: 600px;
-    bottom: -16%;
-    right: -6%;
-    background: radial-gradient(circle at center, rgba(59, 130, 246, 0.85), rgba(139, 92, 246, 0.24) 56%, transparent 78%);
-    opacity: 0.18;
-    animation: orbFloat4 36s ease-in-out infinite alternate;
-}
-
-body:not(.dark) .orb-1 { opacity: 0.16; }
-body:not(.dark) .orb-2 { opacity: 0.14; }
-body:not(.dark) .orb-3 { opacity: 0.11; }
-body:not(.dark) .orb-4 { opacity: 0.13; }
-
-@keyframes orbFloat1 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); }
-    50%  { transform: translate3d(90px, 55px, 0) scale(1.08); }
-    100% { transform: translate3d(140px, -25px, 0) scale(0.95); }
-}
-
-@keyframes orbFloat2 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); }
-    50%  { transform: translate3d(-85px, 75px, 0) scale(1.06); }
-    100% { transform: translate3d(-130px, 140px, 0) scale(0.94); }
-}
-
-@keyframes orbFloat3 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); }
-    50%  { transform: translate3d(70px, -85px, 0) scale(1.09); }
-    100% { transform: translate3d(-60px, -120px, 0) scale(0.96); }
-}
-
-@keyframes orbFloat4 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); }
-    50%  { transform: translate3d(-105px, -60px, 0) scale(1.07); }
-    100% { transform: translate3d(-45px, -135px, 0) scale(0.93); }
-}
-
-.bg-grid {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background-image:
-        linear-gradient(to right, rgba(59, 130, 246, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(59, 130, 246, 0.055) 1px, transparent 1px);
-    background-size: 56px 56px;
-    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 25%, transparent 100%);
-    mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 25%, transparent 100%);
-}
-
-body.dark .bg-grid {
-    background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
-}
-
-@media (max-width: 768px) {
-    .orb {
-        filter: blur(72px);
-        -webkit-filter: blur(72px);
-    }
-    .orb-1 { width: 290px; height: 290px; }
-    .orb-2 { width: 270px; height: 270px; }
-    .orb-3 { width: 250px; height: 250px; }
-    .orb-4 { width: 310px; height: 310px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .orb {
-        animation: none !important;
-        transform: none !important;
-    }
-}
-
-.mouse-glow {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: radial-gradient(560px circle at var(--mouse-x, 50vw) var(--mouse-y, 30vh), var(--glow-color), transparent 72%);
-}
-
-#particleCanvas {
+.waves-canvas {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 2;
-    pointer-events: none;
     display: block;
+    pointer-events: none;
+}
+
+/* Subtle top/bottom ambient vignette to keep all typography razor-sharp */
+.waves-vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 75% 45% at 50% 100%, rgba(139, 92, 246, 0.08), transparent 70%),
+        linear-gradient(180deg, rgba(248, 250, 252, 0.55) 0%, transparent 28%, transparent 78%, rgba(248, 250, 252, 0.65) 100%);
+}
+
+body.dark .waves-vignette {
+    background:
+        radial-gradient(ellipse 75% 45% at 50% 100%, rgba(139, 92, 246, 0.1), transparent 70%),
+        linear-gradient(180deg, rgba(7, 11, 20, 0.62) 0%, transparent 32%, transparent 76%, rgba(7, 11, 20, 0.72) 100%);
+}
+
+/* Graceful static CSS fallback when WebGL is unavailable */
+.waves-bg.waves-fallback {
+    background-image:
+        repeating-linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0 1px, transparent 1px 56px),
+        repeating-linear-gradient(0deg, rgba(139, 92, 246, 0.07) 0 1px, transparent 1px 56px),
+        radial-gradient(ellipse 65% 50% at 25% 70%, rgba(59, 130, 246, 0.2), transparent 70%),
+        radial-gradient(ellipse 65% 50% at 78% 65%, rgba(139, 92, 246, 0.18), transparent 70%);
+}
+
+body.dark .waves-bg.waves-fallback {
+    background-color: #070B14;
 }
 
 /* =====================================================
