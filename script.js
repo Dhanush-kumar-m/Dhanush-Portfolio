@@ -1,411 +1,217 @@
 /* =====================================================
-   DHANUSH KUMAR M - EXECUTIVE PORTFOLIO INTERACTIVITY
-===================================================== */
+   DHANUSH.DEV — INTERACTIVITY & RECRUITER UX
+   ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-    initTypewriter();
     initThemeManager();
     initMobileNav();
-    initMouseGlow();
-    initConstellationBackground();
-    initScrollReveal();
     initSmoothScroll();
+    initScrollReveal();
+    initCareerPathways();
+    initProjectFilters();
     initCopyEmail();
     initContactForm();
     initReadmeModal();
+    initBackToTop();
+    initMouseGlow();
+    initConstellationBackground();
 });
 
 /* =====================================================
-   TYPEWRITER EFFECT
-===================================================== */
-function initTypewriter() {
-    const roles = [
-        "Full-Stack Developer",
-        "Software Engineer",
-        "AI-Assisted App Builder",
-        "2026 B.E. CSE Graduate"
-    ];
-
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    const typingElement = document.getElementById("typing");
-    if (!typingElement) return;
-
-    function type() {
-        const currentRole = roles[roleIndex];
-
-        if (isDeleting) {
-            typingElement.textContent = currentRole.substring(0, charIndex - 1);
-            charIndex--;
-        } else {
-            typingElement.textContent = currentRole.substring(0, charIndex + 1);
-            charIndex++;
-        }
-
-        let typeSpeed = isDeleting ? 35 : 65;
-
-        if (!isDeleting && charIndex === currentRole.length) {
-            typeSpeed = 2000;
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
-            typeSpeed = 400;
-        }
-
-        setTimeout(type, typeSpeed);
-    }
-
-    type();
-}
-
-/* =====================================================
-   THEME MANAGEMENT
-===================================================== */
+   1. THEME MANAGER (Default: Dark #070B14)
+   ===================================================== */
 function initThemeManager() {
     const themeBtn = document.getElementById("themeBtn");
     if (!themeBtn) return;
 
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "light") {
-        document.body.classList.remove("dark");
-        themeBtn.textContent = "🌙";
-    } else {
-        document.body.classList.add("dark");
-        themeBtn.textContent = "☀️";
-    }
+    const applyIcon = (isDark) => {
+        themeBtn.innerHTML = isDark
+            ? '<i class="fas fa-sun" aria-hidden="true"></i>'
+            : '<i class="fas fa-moon" aria-hidden="true"></i>';
+        themeBtn.setAttribute("title", isDark ? "Switch to Light Mode" : "Switch to Dark Mode");
+    };
+
+    const saved = localStorage.getItem("theme");
+    const isDarkInitial = saved !== "light";
+    document.body.classList.toggle("dark", isDarkInitial);
+    applyIcon(isDarkInitial);
 
     themeBtn.addEventListener("click", () => {
-        document.body.classList.toggle("dark");
-        const isDark = document.body.classList.contains("dark");
+        const isDark = document.body.classList.toggle("dark");
         localStorage.setItem("theme", isDark ? "dark" : "light");
-        themeBtn.textContent = isDark ? "☀️" : "🌙";
+        applyIcon(isDark);
     });
 }
 
 /* =====================================================
-   MOBILE NAVIGATION & SCROLL SPY
-===================================================== */
+   2. MOBILE NAVIGATION & SCROLL SPY
+   ===================================================== */
 function initMobileNav() {
     const hamburgerBtn = document.getElementById("hamburgerBtn");
     const navLinks = document.getElementById("navLinks");
 
     if (hamburgerBtn && navLinks) {
         hamburgerBtn.addEventListener("click", () => {
-            hamburgerBtn.classList.toggle("active");
-            navLinks.classList.toggle("active");
+            const open = hamburgerBtn.classList.toggle("active");
+            navLinks.classList.toggle("active", open);
+            hamburgerBtn.setAttribute("aria-expanded", String(open));
         });
 
-        document.querySelectorAll(".nav-link").forEach(link => {
+        navLinks.querySelectorAll(".nav-link").forEach((link) => {
             link.addEventListener("click", () => {
                 hamburgerBtn.classList.remove("active");
                 navLinks.classList.remove("active");
+                hamburgerBtn.setAttribute("aria-expanded", "false");
             });
         });
     }
 
     const sections = document.querySelectorAll("section[id]");
-    if (sections.length === 0) return;
+    if (!sections.length) return;
 
-    window.addEventListener("scroll", () => {
+    const onScroll = () => {
         const scrollY = window.scrollY || window.pageYOffset;
-        sections.forEach(current => {
-            const sectionHeight = current.offsetHeight;
-            const sectionTop = current.offsetTop - 130;
-            const sectionId = current.getAttribute("id");
-            const navLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
-            if (navLink) {
-                if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                    navLink.classList.add("active");
-                } else {
-                    navLink.classList.remove("active");
-                }
+        sections.forEach((sec) => {
+            const top = sec.offsetTop - 220;
+            const bottom = top + sec.offsetHeight;
+            const id = sec.getAttribute("id");
+            const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+            if (link) {
+                link.classList.toggle("active", scrollY >= 120 && scrollY >= top && scrollY < bottom);
             }
         });
-    }, { passive: true });
-}
-
-/* =====================================================
-   MOUSE SPOTLIGHT GLOW & GENTLE PARALLAX (DESKTOP ONLY)
-===================================================== */
-function initMouseGlow() {
-    const mouseGlow = document.getElementById("mouseGlow");
-    const nexusBg = document.getElementById("nexusBg");
-    const supportsHover = window.matchMedia("(hover: hover)").matches;
-
-    if (!supportsHover || window.innerWidth < 768) return;
-
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let parallaxRaf = null;
-
-    const updateParallax = () => {
-        currentX += (targetX - currentX) * 0.06;
-        currentY += (targetY - currentY) * 0.06;
-        if (nexusBg) {
-            nexusBg.style.setProperty("--nx-px", `${currentX.toFixed(2)}px`);
-            nexusBg.style.setProperty("--nx-py", `${currentY.toFixed(2)}px`);
-        }
-        if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
-            parallaxRaf = requestAnimationFrame(updateParallax);
-        } else {
-            parallaxRaf = null;
-        }
     };
 
-    window.addEventListener("mousemove", (e) => {
-        if (mouseGlow) {
-            mouseGlow.style.setProperty("--mouse-x", `${e.clientX}px`);
-            mouseGlow.style.setProperty("--mouse-y", `${e.clientY}px`);
-        }
-        if (nexusBg && window.innerWidth >= 768) {
-            const normX = (e.clientX / window.innerWidth) - 0.5;
-            const normY = (e.clientY / window.innerHeight) - 0.5;
-            targetX = normX * 28;
-            targetY = normY * 22;
-            if (!parallaxRaf) {
-                parallaxRaf = requestAnimationFrame(updateParallax);
-            }
-        }
-    }, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
 }
 
 /* =====================================================
-   NEXUS FLOATING LIGHT PARTICLES (LAYER 4)
-===================================================== */
-function initConstellationBackground() {
-    const canvas = document.getElementById("particleCanvas");
-    if (!canvas) return;
+   3. SMOOTH SCROLL
+   ===================================================== */
+function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+            const href = anchor.getAttribute("href");
+            if (!href || href === "#") return;
+            const target = document.querySelector(href);
+            if (!target) return;
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const supportsHover = window.matchMedia("(hover: hover)").matches;
-    let width = window.innerWidth;
-    let height = window.innerHeight;
-    let pointers = [];
-    let animId = null;
-    const cursor = { x: null, y: null };
-
-    function createPointers() {
-        const isMobile = width < 768;
-        const count = isMobile ? 24 : Math.min(60, Math.max(32, Math.floor((width * height) / 24000)));
-        const speed = isMobile ? 0.55 : 0.8;
-        const paletteDark = ["#00f0ff", "#00a3ff", "#38bdf8"];
-        const paletteLight = ["#0284c7", "#06b6d4", "#0ea5e9"];
-        pointers = [];
-        for (let i = 0; i < count; i++) {
-            const vx = (Math.random() - 0.5) * speed * 2;
-            const vy = (Math.random() - 0.5) * speed * 2;
-            pointers.push({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: Math.abs(vx) < 0.2 ? (vx < 0 ? -0.35 : 0.35) : vx,
-                vy: Math.abs(vy) < 0.2 ? (vy < 0 ? -0.35 : 0.35) : vy,
-                r: Math.random() * 1.4 + 1.6,
-                colorIdx: i % 3,
-                darkPalette: paletteDark,
-                lightPalette: paletteLight
-            });
-        }
-    }
-
-    function resize(forceRecreate = true) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const prevWidth = width;
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (forceRecreate || Math.abs(width - prevWidth) > 40) {
-            createPointers();
-        }
-    }
-
-    function drawFrame() {
-        ctx.clearRect(0, 0, width, height);
-        const isDark = document.body.classList.contains("dark");
-        const isMobile = width < 768;
-        const maxDist = isMobile ? 115 : 155;
-        const maxDistSq = maxDist * maxDist;
-        const lineRgb = isDark ? "0, 240, 255" : "2, 132, 199";
-
-        for (let i = 0; i < pointers.length; i++) {
-            const p = pointers[i];
-
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.x <= 0 || p.x >= width) {
-                p.vx *= -1;
-                p.x = Math.max(0, Math.min(width, p.x));
-            }
-            if (p.y <= 0 || p.y >= height) {
-                p.vy *= -1;
-                p.y = Math.max(0, Math.min(height, p.y));
-            }
-
-            // Draw glowing electric cyan / neon blue pointer dot
-            ctx.globalAlpha = isDark ? 0.9 : 0.6;
-            ctx.fillStyle = isDark ? p.darkPalette[p.colorIdx] : p.lightPalette[p.colorIdx];
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-
-            // Connect nearby moving pointers
-            for (let j = i + 1; j < pointers.length; j++) {
-                const q = pointers[j];
-                const dx = p.x - q.x;
-                const dy = p.y - q.y;
-                const distSq = dx * dx + dy * dy;
-                if (distSq < maxDistSq) {
-                    const ratio = 1 - Math.sqrt(distSq) / maxDist;
-                    ctx.globalAlpha = ratio * (isDark ? 0.34 : 0.2);
-                    ctx.strokeStyle = `rgb(${lineRgb})`;
-                    ctx.lineWidth = 0.95;
-                    ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(q.x, q.y);
-                    ctx.stroke();
-                }
-            }
-
-            // Connect to desktop cursor pointer cleanly
-            if (supportsHover && !isMobile && cursor.x !== null && cursor.y !== null) {
-                const cdx = p.x - cursor.x;
-                const cdy = p.y - cursor.y;
-                const cDistSq = cdx * cdx + cdy * cdy;
-                const cMax = 180;
-                if (cDistSq < cMax * cMax) {
-                    const ratio = 1 - Math.sqrt(cDistSq) / cMax;
-                    ctx.globalAlpha = ratio * (isDark ? 0.55 : 0.3);
-                    ctx.strokeStyle = isDark ? "#00a3ff" : "#0284c7";
-                    ctx.lineWidth = 1.1;
-                    ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(cursor.x, cursor.y);
-                    ctx.stroke();
-                }
-            }
-        }
-        ctx.globalAlpha = 1;
-
-        animId = requestAnimationFrame(drawFrame);
-    }
-
-    if (supportsHover) {
-        window.addEventListener("mousemove", (e) => {
-            cursor.x = e.clientX;
-            cursor.y = e.clientY;
-        }, { passive: true });
-
-        window.addEventListener("mouseleave", () => {
-            cursor.x = null;
-            cursor.y = null;
+            e.preventDefault();
+            const offset = 78;
+            const top = target.getBoundingClientRect().top + (window.scrollY || 0) - offset;
+            window.scrollTo({ top, behavior: "smooth" });
         });
-    }
-
-    window.addEventListener("resize", () => {
-        resize(false);
     });
-
-    document.addEventListener("visibilitychange", () => {
-        if (document.hidden && animId !== null) {
-            cancelAnimationFrame(animId);
-            animId = null;
-        } else if (!document.hidden && animId === null) {
-            animId = requestAnimationFrame(drawFrame);
-        }
-    });
-
-    resize(true);
-    drawFrame();
 }
 
 /* =====================================================
-   SCROLL REVEAL ANIMATIONS
-===================================================== */
+   4. SCROLL REVEAL
+   ===================================================== */
 function initScrollReveal() {
-    const revealElements = document.querySelectorAll(".reveal");
-    if (revealElements.length === 0) return;
+    const items = document.querySelectorAll(".reveal");
+    if (!items.length) return;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
-        revealElements.forEach(el => el.classList.add("revealed"));
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || typeof IntersectionObserver === "undefined") {
+        items.forEach((el) => el.classList.add("revealed"));
         return;
     }
 
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add("revealed");
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.02,
-        rootMargin: "0px 0px -20px 0px"
-    });
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("revealed");
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
+    );
 
-    const revealVisibleNow = () => {
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        revealElements.forEach(el => {
-            const rect = el.getBoundingClientRect();
-            if (rect.top < vh * 0.96) {
-                el.classList.add("revealed");
-                revealObserver.unobserve(el);
-            }
-        });
-    };
-
-    revealElements.forEach(el => revealObserver.observe(el));
-    revealVisibleNow();
-    window.addEventListener("hashchange", () => setTimeout(revealVisibleNow, 150));
-}
-
-/* =====================================================
-   SMOOTH SCROLL
-===================================================== */
-function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener("click", function (e) {
-            const hrefAttr = this.getAttribute("href");
-            if (!hrefAttr || hrefAttr === "#") return;
-
-            const target = document.querySelector(hrefAttr);
-            if (target) {
-                e.preventDefault();
-                const headerOffset = 88;
-                const elementPosition = target.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + (window.scrollY || window.pageYOffset) - headerOffset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: "smooth"
-                });
-            }
-        });
+    items.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96) {
+            el.classList.add("revealed");
+        } else {
+            observer.observe(el);
+        }
     });
 }
 
 /* =====================================================
-   DIRECT EMAIL COPY HELPER
-===================================================== */
+   5. CAREER PATHWAY EXPLORE NAVIGATION
+   ===================================================== */
+function initCareerPathways() {
+    const buttons = document.querySelectorAll(".pathway-explore");
+    if (!buttons.length) return;
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const track = btn.getAttribute("data-explore");
+            const isDev = track === "development";
+            const targetSelector = isDev ? "#projects" : "#skills";
+            const target = document.querySelector(targetSelector);
+            if (!target) return;
+
+            const top = target.getBoundingClientRect().top + (window.scrollY || 0) - 78;
+            window.scrollTo({ top, behavior: "smooth" });
+
+            // Highlight matching skill/experience cards briefly
+            document.querySelectorAll("[data-track]").forEach((card) => {
+                card.classList.remove("track-highlight", "track-highlight-purple");
+                if (card.getAttribute("data-track") === track) {
+                    const cls = isDev ? "track-highlight" : "track-highlight-purple";
+                    card.classList.add(cls);
+                    setTimeout(() => card.classList.remove(cls), 2800);
+                }
+            });
+
+            if (isDev) {
+                const fsBtn = document.querySelector('.filter-btn[data-filter="fullstack"]');
+                if (fsBtn) fsBtn.click();
+            }
+        });
+    });
+}
+
+/* =====================================================
+   6. PROJECT FILTERING
+   ===================================================== */
+function initProjectFilters() {
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll("#featuredProjectsGrid .featured-card");
+    if (!buttons.length || !cards.length) return;
+
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-filter");
+            buttons.forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle("active", active);
+                b.setAttribute("aria-selected", String(active));
+            });
+
+            cards.forEach((card) => {
+                const categories = (card.getAttribute("data-category") || "").split(/\s+/);
+                const match = filter === "all" || categories.includes(filter);
+                card.classList.toggle("hidden", !match);
+            });
+        });
+    });
+}
+
+/* =====================================================
+   7. COPY EMAIL HELPER
+   ===================================================== */
 function initCopyEmail() {
     const copyBtns = document.querySelectorAll("#copyEmailBtn");
-    if (copyBtns.length === 0) return;
-
-    copyBtns.forEach(btn => {
+    copyBtns.forEach((btn) => {
         btn.addEventListener("click", async () => {
             const email = btn.getAttribute("data-email") || "kumardhanush6494@gmail.com";
-            const labelSpan = btn.querySelector("span");
-            const originalText = labelSpan ? labelSpan.textContent : "";
+            const span = btn.querySelector("span");
+            const original = span ? span.textContent : "Copy Email";
 
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -418,10 +224,10 @@ function initCopyEmail() {
                     document.execCommand("copy");
                     document.body.removeChild(tmp);
                 }
-                if (labelSpan) labelSpan.textContent = "Copied: " + email;
+                if (span) span.textContent = "Email Copied!";
                 btn.classList.add("copied");
                 setTimeout(() => {
-                    if (labelSpan) labelSpan.textContent = originalText;
+                    if (span) span.textContent = original;
                     btn.classList.remove("copied");
                 }, 2200);
             } catch {
@@ -432,126 +238,263 @@ function initCopyEmail() {
 }
 
 /* =====================================================
-   CONTACT FORM SUBMIT HANDLER
-===================================================== */
+   8. WORKING CONTACT FORM (FormSubmit AJAX + Mailto fallback)
+   ===================================================== */
 function initContactForm() {
-    const contactForm = document.getElementById("contactForm");
-    if (!contactForm) return;
+    const form = document.getElementById("contactForm");
+    if (!form) return;
 
-    contactForm.addEventListener("submit", function (e) {
+    const statusEl = document.getElementById("formStatus");
+    const submitBtn = form.querySelector(".send-btn");
+
+    form.addEventListener("submit", async (e) => {
         e.preventDefault();
-
-        const submitBtn = this.querySelector(".send-btn");
-        const btnText = submitBtn.querySelector("span");
-        const btnIcon = submitBtn.querySelector("i");
 
         const name = document.getElementById("formName").value.trim();
         const email = document.getElementById("formEmail").value.trim();
         const subject = document.getElementById("formSubject").value.trim();
         const message = document.getElementById("formMessage").value.trim();
 
-        const selectedInput = this.querySelector('input[name="contactMethod"]:checked');
-        const selectedMethod = selectedInput ? selectedInput.value : "email";
-
-        let redirectUrl = "";
-
-        if (selectedMethod === "whatsapp") {
-            const waMessage = `Hi Dhanush, my name is ${name} (Email: ${email}).\n\nSubject: ${subject}\n\nMessage: ${message}`;
-            redirectUrl = `https://wa.me/918637431104?text=${encodeURIComponent(waMessage)}`;
-        } else if (selectedMethod === "email") {
-            const emailSubject = `Portfolio Inquiry: ${subject}`;
-            const emailBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
-            redirectUrl = `mailto:kumardhanush6494@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-        } else if (selectedMethod === "linkedin") {
-            const copyText = `Hi Dhanush, my name is ${name}.\n\nSubject: ${subject}\n\nMessage: ${message}`;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(copyText).catch(() => {});
+        if (!name || !email || !subject || !message) {
+            if (statusEl) {
+                statusEl.className = "form-status error";
+                statusEl.textContent = "Please fill out all required fields before sending.";
             }
-            redirectUrl = "https://www.linkedin.com/in/dhanush-kumar-m-b19877295";
+            return;
         }
 
+        const btnSpan = submitBtn.querySelector("span");
+        const btnIcon = submitBtn.querySelector("i");
         submitBtn.disabled = true;
-        btnText.textContent = "Opening...";
-        btnIcon.className = "fas fa-spinner fa-spin";
+        if (btnSpan) btnSpan.textContent = "Sending...";
+        if (btnIcon) btnIcon.className = "fas fa-spinner fa-spin";
+        if (statusEl) {
+            statusEl.className = "form-status";
+            statusEl.textContent = "Sending your message...";
+        }
 
-        setTimeout(() => {
-            if (selectedMethod === "email") {
-                window.location.href = redirectUrl;
+        try {
+            const response = await fetch("https://formsubmit.co/ajax/kumardhanush6494@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    subject,
+                    message,
+                    _subject: `Portfolio Inquiry: ${subject}`,
+                    _captcha: "false"
+                })
+            });
+
+            if (!response.ok) throw new Error("Form service error");
+            const data = await response.json();
+
+            if (data.success === "true" || data.success === true) {
+                if (statusEl) {
+                    statusEl.className = "form-status success";
+                    statusEl.textContent = "Message sent successfully! Thank you—I will respond shortly.";
+                }
+                form.reset();
             } else {
-                window.open(redirectUrl, "_blank", "noopener,noreferrer");
+                throw new Error(data.message || "Submission failed");
             }
+        } catch {
+            const mailtoUrl = `mailto:kumardhanush6494@gmail.com?subject=${encodeURIComponent(
+                `Portfolio Inquiry: ${subject}`
+            )}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
 
+            if (statusEl) {
+                statusEl.className = "form-status error";
+                statusEl.innerHTML = `Could not send directly right now. <a href="${mailtoUrl}" style="text-decoration:underline;color:inherit;font-weight:700;">Click here to send via Email app</a>.`;
+            }
+        } finally {
             submitBtn.disabled = false;
-            btnText.textContent = "Send Message";
-            btnIcon.className = "fas fa-paper-plane";
-            contactForm.reset();
-        }, 500);
+            if (btnSpan) btnSpan.textContent = "Send Message";
+            if (btnIcon) btnIcon.className = "fas fa-paper-plane";
+        }
     });
 }
 
 /* =====================================================
-   README MODAL INTERACTIVITY
-===================================================== */
+   9. PROJECT / README MODAL
+   ===================================================== */
 function initReadmeModal() {
     const modal = document.getElementById("readmeModal");
     const closeBtn = document.getElementById("closeReadmeModal");
     const modalBody = document.getElementById("modalBody");
     const modalTitle = document.getElementById("modalTitle");
-
     if (!modal || !closeBtn || !modalBody || !modalTitle) return;
-
-    document.addEventListener("click", async (e) => {
-        const link = e.target.closest(".readme-link");
-        if (!link) return;
-
-        e.preventDefault();
-        const project = link.getAttribute("data-project");
-        const projectCard = link.closest(".project-card");
-        const projectTitle = projectCard ? projectCard.querySelector("h3").textContent : "Project Documentation";
-
-        modalTitle.textContent = `${projectTitle} - Documentation`;
-        modalBody.innerHTML = `<div style="text-align: center; padding: 40px;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem; color: var(--primary);"></i><p style="margin-top: 15px; color: var(--text-secondary);">Loading README content...</p></div>`;
-
-        modal.style.display = "block";
-        requestAnimationFrame(() => {
-            modal.classList.add("active");
-        });
-
-        try {
-            const response = await fetch(`readmes/${project}.md`);
-            if (!response.ok) throw new Error("Failed to load README");
-            const markdown = await response.text();
-
-            if (typeof marked !== "undefined" && marked.parse) {
-                modalBody.innerHTML = marked.parse(markdown);
-            } else {
-                modalBody.innerHTML = `<pre style="white-space: pre-wrap; font-family: monospace;">${markdown}</pre>`;
-            }
-        } catch (error) {
-            console.error(error);
-            const githubLink = projectCard ? projectCard.querySelector(".project-links a").href : "https://github.com/Dhanush-kumar-m";
-            modalBody.innerHTML = `<p style="color: var(--error); text-align: center; padding: 20px;">Could not load the README content. Please view it directly on <a href="${githubLink}" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: underline;">GitHub</a>.</p>`;
-        }
-    });
 
     const closeModal = () => {
         modal.classList.remove("active");
         setTimeout(() => {
             modal.style.display = "none";
-        }, 300);
+        }, 250);
     };
 
+    document.addEventListener("click", async (e) => {
+        const trigger = e.target.closest(".readme-link");
+        if (!trigger) return;
+
+        e.preventDefault();
+        const slug = trigger.getAttribute("data-project");
+        const card = trigger.closest("article");
+        const heading = card ? card.querySelector("h3, h4") : null;
+        const title = heading ? heading.textContent.trim() : "Project Details";
+
+        modalTitle.textContent = `${title} — Documentation`;
+        modalBody.innerHTML = `<div style="text-align:center;padding:36px;"><i class="fas fa-spinner fa-spin" style="font-size:1.8rem;color:var(--primary);"></i><p style="margin-top:12px;">Loading project details...</p></div>`;
+        modal.style.display = "block";
+        requestAnimationFrame(() => modal.classList.add("active"));
+
+        try {
+            const res = await fetch(`readmes/${slug}.md`);
+            if (!res.ok) throw new Error("Not found");
+            const md = await res.text();
+            if (typeof marked !== "undefined" && marked.parse) {
+                modalBody.innerHTML = marked.parse(md);
+            } else {
+                modalBody.innerHTML = `<pre style="white-space:pre-wrap;">${md}</pre>`;
+            }
+        } catch {
+            modalBody.innerHTML = `<p style="text-align:center;padding:20px;">Could not load documentation. Please check the repository directly on <a href="https://github.com/Dhanush-kumar-m" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>`;
+        }
+    });
+
     closeBtn.addEventListener("click", closeModal);
-
     window.addEventListener("click", (e) => {
-        if (e.target === modal) {
-            closeModal();
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("active")) closeModal();
+    });
+}
+
+/* =====================================================
+   10. BACK TO TOP BUTTON
+   ===================================================== */
+function initBackToTop() {
+    const btn = document.getElementById("backToTop");
+    if (!btn) return;
+
+    const toggle = () => {
+        btn.classList.toggle("visible", window.scrollY > 420);
+    };
+
+    window.addEventListener("scroll", toggle, { passive: true });
+    toggle();
+
+    btn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
+
+/* =====================================================
+   11. SUBTLE DESKTOP MOUSE GLOW
+   ===================================================== */
+function initMouseGlow() {
+    const glow = document.getElementById("mouseGlow");
+    if (!glow || !window.matchMedia("(hover: hover)").matches) return;
+
+    window.addEventListener(
+        "mousemove",
+        (e) => {
+            glow.style.setProperty("--mouse-x", `${e.clientX}px`);
+            glow.style.setProperty("--mouse-y", `${e.clientY}px`);
+        },
+        { passive: true }
+    );
+}
+
+/* =====================================================
+   12. SUBTLE CONSTELLATION PARTICLES (BLUE / PURPLE)
+   ===================================================== */
+function initConstellationBackground() {
+    const canvas = document.getElementById("particleCanvas");
+    if (!canvas) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dots = [];
+    let animId = null;
+
+    const setup = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = width < 768 ? 18 : 36;
+        dots = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.45,
+            vy: (Math.random() - 0.5) * 0.45,
+            r: Math.random() * 1.4 + 1.2,
+            purple: i % 2 === 1
+        }));
+    };
+
+    const draw = () => {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = document.body.classList.contains("dark");
+        const maxDist = 140;
+
+        for (let i = 0; i < dots.length; i++) {
+            const d = dots[i];
+            d.x += d.vx;
+            d.y += d.vy;
+            if (d.x < 0 || d.x > width) d.vx *= -1;
+            if (d.y < 0 || d.y > height) d.vy *= -1;
+
+            ctx.globalAlpha = isDark ? 0.55 : 0.3;
+            ctx.fillStyle = d.purple ? "#8B5CF6" : "#3B82F6";
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            for (let j = i + 1; j < dots.length; j++) {
+                const o = dots[j];
+                const dx = d.x - o.x;
+                const dy = d.y - o.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < maxDist) {
+                    ctx.globalAlpha = (1 - dist / maxDist) * (isDark ? 0.18 : 0.1);
+                    ctx.strokeStyle = d.purple ? "#8B5CF6" : "#3B82F6";
+                    ctx.lineWidth = 0.8;
+                    ctx.beginPath();
+                    ctx.moveTo(d.x, d.y);
+                    ctx.lineTo(o.x, o.y);
+                    ctx.stroke();
+                }
+            }
+        }
+        ctx.globalAlpha = 1;
+        animId = requestAnimationFrame(draw);
+    };
+
+    window.addEventListener("resize", setup);
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden && animId !== null) {
+            cancelAnimationFrame(animId);
+            animId = null;
+        } else if (!document.hidden && animId === null) {
+            animId = requestAnimationFrame(draw);
         }
     });
 
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("active")) {
-            closeModal();
-        }
-    });
+    setup();
+    draw();
 }

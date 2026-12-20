@@ -3,50 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional Portfolio of Dhanush Kumar M - 2026 B.E. CSE Graduate, Full-Stack & AI Developer. Discover projects, skills, and certifications.">
-    <title>Dhanush Kumar M | Software Engineer Portfolio</title>
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+    <title>Dhanush Kumar M | Full Stack Developer | IT Support Professional</title>
+    <meta name="description" content="Computer Science graduate in Bengaluru skilled in Java, React, Node.js, software testing and IT support. Explore projects, experience and professional qualifications.">
+    <meta name="keywords" content="Dhanush Kumar M, Full Stack Developer, React Developer, Java Developer, Software Tester, Technical Support Engineer, Application Support Analyst, IT Operations, Bengaluru, Portfolio">
+    <meta name="author" content="Dhanush Kumar M">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dhanush-portfolio-jet.vercel.app/">
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DHANUSH.DEV">
+    <meta property="og:url" content="https://dhanush-portfolio-jet.vercel.app/">
+    <meta property="og:title" content="Dhanush Kumar M | Full Stack Developer | IT Support Professional">
+    <meta property="og:description" content="Computer Science graduate in Bengaluru skilled in Java, React, Node.js, software testing and IT support. Explore projects, experience and professional qualifications.">
+    <meta property="og:image" content="https://dhanush-portfolio-jet.vercel.app/images/og-cover.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dhanush Kumar M | Full Stack Developer | IT Support Professional">
+    <meta name="twitter:description" content="Computer Science graduate in Bengaluru skilled in Java, React, Node.js, software testing and IT support.">
+    <meta name="twitter:image" content="https://dhanush-portfolio-jet.vercel.app/images/og-cover.jpg">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Dhanush Kumar M",
+      "url": "https://dhanush-portfolio-jet.vercel.app/",
+      "image": "https://dhanush-portfolio-jet.vercel.app/images/og-cover.jpg",
+      "jobTitle": "Technology & IT Operations Professional",
+      "description": "Computer Science graduate in Bengaluru skilled in Java, React, Node.js, software testing, and technical support.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru",
+        "addressRegion": "Karnataka",
+        "addressCountry": "IN"
+      },
+      "email": "mailto:kumardhanush6494@gmail.com",
+      "telephone": "+918637431104",
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Dr. Mahalingam College of Engineering and Technology, Pollachi"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Nachimuthu Polytechnic College, Pollachi"
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/dhanush-kumar-m-b19877295",
+        "https://github.com/Dhanush-kumar-m"
+      ],
+      "knowsAbout": ["Java", "JavaScript", "React.js", "Next.js", "Node.js", "Express.js", "MySQL", "MongoDB", "Linux", "Computer Networking", "Software Testing", "Technical Support", "Application Support"]
+    }
+    </script>
+
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons & Styles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark">
 
-    <!-- MNC-Grade Architectural Grid & Smooth Aurora Background -->
-    <div class="nexus-bg" id="nexusBg" aria-hidden="true">
-        <div class="nexus-base"></div>
-        <div class="nexus-grid"></div>
-        <div class="nexus-aurora nexus-aurora-1"></div>
-        <div class="nexus-aurora nexus-aurora-2"></div>
-        <div class="nexus-ambient"></div>
+    <!-- Subtle Futuristic Grid & Radial Aurora Backdrop -->
+    <div class="bg-stage" id="bgStage" aria-hidden="true">
+        <div class="bg-base"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-aurora bg-aurora-blue"></div>
+        <div class="bg-aurora bg-aurora-purple"></div>
     </div>
-
-    <!-- Mouse spotlight glow background -->
     <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
-    
-    <!-- Subtle Floating Light Particles -->
     <canvas id="particleCanvas" aria-hidden="true"></canvas>
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary Navigation">
         <div class="nav-container">
-            <a href="index.html" class="logo">Dhanushkumar</a>
-            
+            <a href="#home" class="logo" aria-label="DHANUSH.DEV Home">
+                <span class="logo-dot"></span>DHANUSH<span class="logo-accent">.DEV</span>
+            </a>
+
             <div class="nav-links" id="navLinks">
+                <a href="#pathways" class="nav-link">Pathways</a>
                 <a href="#about" class="nav-link">About</a>
                 <a href="#skills" class="nav-link">Skills</a>
                 <a href="#projects" class="nav-link">Projects</a>
-                <a href="#internships" class="nav-link">Experience</a>
+                <a href="#experience" class="nav-link">Experience</a>
                 <a href="#certificates" class="nav-link">Certificates</a>
-                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="#resumes" class="nav-link">Resumes</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </div>
 
             <div class="nav-actions">
-                <button id="themeBtn" aria-label="Toggle Theme">🌙</button>
-                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation Menu">
+                <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle Light or Dark Mode" title="Toggle Theme">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navLinks">
                     <span class="bar"></span>
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -56,522 +113,1132 @@
     </nav>
 
     <!-- Hero Section -->
-    <header class="hero">
-        <div class="hero-content reveal">
-            <h1>Dhanush Kumar M</h1>
-            <h2 class="typing-container">I'm a <span id="typing"></span><span class="typed-cursor">|</span></h2>
-            <p>
-                Computer Science and Engineering graduate (2026) building modern full-stack web applications,
-                AI-assisted solutions, and reliable software products.
+    <header id="home" class="hero">
+        <div class="container hero-container reveal">
+            <div class="status-badge">
+                <span class="pulse-dot" aria-hidden="true"></span>
+                <span>Open to Opportunities &bull; Bengaluru, India</span>
+            </div>
+
+            <p class="hero-brand">DHANUSH.DEV</p>
+            <h1 class="hero-name">Dhanush Kumar M</h1>
+            <p class="hero-tagline">&ldquo;Building Technology. Solving Real-World Problems.&rdquo;</p>
+            <p class="hero-roles">
+                <span>Developer</span>
+                <span class="role-sep" aria-hidden="true">|</span>
+                <span>IT Operations</span>
+                <span class="role-sep" aria-hidden="true">|</span>
+                <span>Technical Support</span>
             </p>
-            <div class="hero-buttons">
-                <a href="mailto:kumardhanush6494@gmail.com?subject=Hiring%20Opportunity%20-%20Dhanush%20Kumar%20M" class="btn">
-                    <i class="fas fa-envelope"></i> Email Me Directly
+            <p class="hero-summary">
+                Computer Science graduate passionate about technology, software development, troubleshooting,
+                and solving real-world business problems across full-stack engineering, QA testing, and IT support.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i> View Projects
                 </a>
-                <a href="./Dhanush_Resume.pdf" target="_blank" class="btn secondary-btn">
-                    <i class="fas fa-file-download"></i> Download Resume
+                <a href="#resumes" class="btn btn-secondary">
+                    <i class="fas fa-file-arrow-down" aria-hidden="true"></i> Download Resume
                 </a>
-                <a href="contact.html" class="btn secondary-btn">
-                    Contact Page <i class="fas fa-arrow-right"></i>
+                <a href="#contact" class="btn btn-secondary">
+                    <i class="fas fa-paper-plane" aria-hidden="true"></i> Contact Me
                 </a>
             </div>
+
+            <div class="hero-socials">
+                <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" rel="noopener noreferrer" class="social-pill">
+                    <i class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+                </a>
+                <a href="https://github.com/Dhanush-kumar-m" target="_blank" rel="noopener noreferrer" class="social-pill">
+                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                </a>
+                <a href="mailto:kumardhanush6494@gmail.com" class="social-pill">
+                    <i class="fas fa-envelope" aria-hidden="true"></i> kumardhanush6494@gmail.com
+                </a>
+            </div>
+
+            <div class="hero-highlights">
+                <div class="highlight-chip">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    <span>B.E. CSE (2023&ndash;2026)</span>
+                </div>
+                <div class="highlight-chip">
+                    <i class="fas fa-briefcase" aria-hidden="true"></i>
+                    <span>3 Internships &amp; Support Role</span>
+                </div>
+                <div class="highlight-chip">
+                    <i class="fas fa-language" aria-hidden="true"></i>
+                    <span>English &amp; Tamil</span>
+                </div>
+                <div class="highlight-chip">
+                    <i class="fas fa-bolt" aria-hidden="true"></i>
+                    <span>Immediate Joining</span>
+                </div>
+            </div>
         </div>
-        <a href="#about" class="scroll-down" aria-label="Scroll Down">
-            <i class="fas fa-chevron-down"></i>
+
+        <a href="#pathways" class="scroll-down" aria-label="Scroll to Career Pathways">
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
         </a>
     </header>
 
-    <!-- Main Content Container -->
     <main>
-        <!-- About Section -->
-        <section id="about" class="reveal">
-            <h2>About Me</h2>
-            <div class="about-grid">
-                <div class="about-text">
-                    <p>
-                        I am Dhanush Kumar M, a 2026 Computer Science and Engineering graduate from
-                        Dr. Mahalingam College of Engineering and Technology, passionate about building
-                        full-stack web applications and AI-assisted software solutions.
+        <!-- Career Pathways Section -->
+        <section id="pathways" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Recruiter Quick-View</span>
+                    <h2>Career Pathways</h2>
+                    <p class="section-desc">
+                        Two focused career tracks tailored for hiring managers across software engineering and IT operations.
                     </p>
-                    <p>
-                        My background spans Full-Stack Web Development (Java, React.js, Node.js, Express.js, MongoDB, MySQL),
-                        Software Testing, Computer Networking, and Customer Support (Voice &amp; Non-Voice). I enjoy turning ideas
-                        into practical products through internships, hands-on engineering projects, and AI-powered workflows.
+                </div>
+
+                <div class="pathways-grid">
+                    <article class="glass-card pathway-card pathway-blue">
+                        <div class="pathway-top">
+                            <div class="pathway-icon blue-icon">
+                                <i class="fas fa-code" aria-hidden="true"></i>
+                            </div>
+                            <span class="pathway-label">Path A</span>
+                        </div>
+                        <h3>Software &amp; Development</h3>
+                        <p class="pathway-summary">
+                            Full-stack web engineering, Java fundamentals, modern React/Next.js interfaces, APIs, databases, and software testing.
+                        </p>
+                        <ul class="role-tags">
+                            <li>Full Stack Developer</li>
+                            <li>React.js Developer</li>
+                            <li>Java Developer</li>
+                            <li>Software Tester</li>
+                            <li>QA Engineer</li>
+                            <li>Junior Software Engineer</li>
+                        </ul>
+                        <button type="button" class="btn btn-primary pathway-explore" data-explore="development">
+                            Explore Development Track <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </article>
+
+                    <article class="glass-card pathway-card pathway-purple">
+                        <div class="pathway-top">
+                            <div class="pathway-icon purple-icon">
+                                <i class="fas fa-headset" aria-hidden="true"></i>
+                            </div>
+                            <span class="pathway-label purple-label">Path B</span>
+                        </div>
+                        <h3>IT &amp; Business Operations</h3>
+                        <p class="pathway-summary">
+                            Customer-focused technical troubleshooting, voice &amp; non-voice support, Linux &amp; networking fundamentals, and operations execution.
+                        </p>
+                        <ul class="role-tags">
+                            <li>Technical Support Engineer</li>
+                            <li>Application Support Analyst</li>
+                            <li>IT Support Executive</li>
+                            <li>IT Operations Analyst</li>
+                            <li>Customer Success Executive</li>
+                            <li>Process Analyst</li>
+                        </ul>
+                        <button type="button" class="btn btn-purple pathway-explore" data-explore="operations">
+                            Explore IT &amp; Support Track <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me & Education Section -->
+        <section id="about" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Profile &amp; Education</span>
+                    <h2>About Me</h2>
+                    <p class="section-desc">
+                        Technology &amp; IT Operations Professional bridging engineering fundamentals with real-world customer support.
                     </p>
-                    <div class="about-info">
-                        <div class="info-item">
-                            <span class="info-title">Degree:</span>
-                            <span class="info-value">B.E. Computer Science &amp; Engineering (2023 – 2026)</span>
+                </div>
+
+                <div class="about-layout">
+                    <div class="glass-card about-card">
+                        <h3>Professional Summary</h3>
+                        <p>
+                            I am a <strong>Computer Science and Engineering graduate</strong> with practical experience and knowledge in
+                            full-stack development, software testing, web technologies, and customer support. I enjoy solving technical
+                            problems, developing digital solutions, and supporting business operations reliably.
+                        </p>
+                        <p>
+                            Alongside three hands-on internships spanning React.js, Node.js, Express.js, MongoDB, and MySQL, I currently work
+                            part-time as a <strong>Customer Support Officer (Voice)</strong> at Fives Digital—sharpening my communication,
+                            active listening, troubleshooting, and customer-handling abilities in both English and Tamil.
+                        </p>
+                        <p>
+                            Always eager to learn new technologies, I am actively looking for opportunities in software development,
+                            QA testing, technical support, application support, and IT operations.
+                        </p>
+
+                        <div class="profile-meta-grid">
+                            <div class="meta-item">
+                                <span class="meta-label">Title</span>
+                                <span class="meta-value">Technology &amp; IT Operations</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Location</span>
+                                <span class="meta-value">Bengaluru, India</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Current Role</span>
+                                <span class="meta-value">Customer Support Officer (Part-Time)</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Languages</span>
+                                <span class="meta-value">English &amp; Tamil</span>
+                            </div>
                         </div>
-                        <div class="info-item">
-                            <span class="info-title">Diploma:</span>
-                            <span class="info-value">Diploma (2020 – 2023)</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-title">Current Role:</span>
-                            <span class="info-value">Customer Support Officer – Voice (Part-Time)</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-title">Native Location:</span>
-                            <span class="info-value">Tamil Nadu, India</span>
-                        </div>
-                        <div class="info-item">
-                            <span class="info-title">Current Location:</span>
-                            <span class="info-value">Bangalore, India</span>
+                    </div>
+
+                    <div class="glass-card edu-card">
+                        <h3><i class="fas fa-user-graduate" aria-hidden="true"></i> Education</h3>
+                        <div class="edu-timeline">
+                            <div class="edu-item">
+                                <span class="edu-date">2023 &ndash; 2026</span>
+                                <h4>Bachelor of Engineering &ndash; Computer Science and Engineering</h4>
+                                <p class="edu-inst">Dr. Mahalingam College of Engineering and Technology, Pollachi</p>
+                            </div>
+                            <div class="edu-item">
+                                <span class="edu-date">2020 &ndash; 2023</span>
+                                <h4>Diploma</h4>
+                                <p class="edu-inst">Nachimuthu Polytechnic College, Pollachi</p>
+                                <span class="edu-score">Score: 76.78%</span>
+                            </div>
+                            <div class="edu-item">
+                                <span class="edu-date">2020</span>
+                                <h4>SSLC (Secondary School Leaving Certificate)</h4>
+                                <p class="edu-inst">RKR Grks Matric Hr. Sec. School, Udumalpet</p>
+                                <span class="edu-score">Score: 86.78%</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Skills Section -->
-        <section id="skills" class="reveal">
-            <h2>Technical Skills</h2>
-            <div class="skills-container">
-                <div class="skills-category">
-                    <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
-                    <div class="skills-grid">
-                        <div class="skill-card"><i class="fab fa-react" style="color: #61dafb;"></i> React.js</div>
-                        <div class="skill-card"><i class="fab fa-js-square" style="color: #f7df1e;"></i> JavaScript</div>
-                        <div class="skill-card"><i class="fab fa-html5" style="color: #e34f26;"></i> HTML5</div>
-                        <div class="skill-card"><i class="fab fa-css3-alt" style="color: #1572b6;"></i> CSS3</div>
-                    </div>
+        <!-- Technical Skills Section -->
+        <section id="skills" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Capabilities</span>
+                    <h2>Technical &amp; Professional Skills</h2>
+                    <p class="section-desc">
+                        Organized across development, databases, IT systems, and business communication with honest proficiency indicators.
+                    </p>
                 </div>
-                <div class="skills-category">
-                    <h3><i class="fas fa-server"></i> Backend &amp; Databases</h3>
-                    <div class="skills-grid">
-                        <div class="skill-card"><i class="fab fa-node-js" style="color: #339933;"></i> Node.js</div>
-                        <div class="skill-card"><i class="fas fa-gear" style="color: #888888;"></i> Express.js</div>
-                        <div class="skill-card"><i class="fab fa-java" style="color: #007396;"></i> Java</div>
-                        <div class="skill-card"><i class="fas fa-database" style="color: #4db33d;"></i> MongoDB</div>
-                        <div class="skill-card"><i class="fas fa-columns" style="color: #00758f;"></i> MySQL</div>
-                    </div>
+
+                <div class="skills-categories-grid">
+                    <article class="glass-card skill-cat-card" data-track="development">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon blue-icon"><i class="fas fa-terminal" aria-hidden="true"></i></div>
+                            <h3>Programming Languages</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fab fa-java" style="color:#60a5fa" aria-hidden="true"></i> Java</span>
+                                    <span class="skill-level">Proficient</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:82%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fab fa-js" style="color:#facc15" aria-hidden="true"></i> JavaScript</span>
+                                    <span class="skill-level">Proficient</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:85%"></span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card skill-cat-card" data-track="development">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon blue-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+                            <h3>Frontend Development</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fab fa-html5" style="color:#f97316" aria-hidden="true"></i> HTML5</span>
+                                    <span class="skill-level">Strong</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:90%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fab fa-css3-alt" style="color:#38bdf8" aria-hidden="true"></i> CSS3</span>
+                                    <span class="skill-level">Strong</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:88%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fab fa-react" style="color:#61dafb" aria-hidden="true"></i> React.js</span>
+                                    <span class="skill-level">Proficient</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:80%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-layer-group" style="color:#cbd5e1" aria-hidden="true"></i> Next.js</span>
+                                    <span class="skill-level">Intermediate</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:72%"></span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card skill-cat-card" data-track="development">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon blue-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
+                            <h3>Backend Development</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fab fa-node-js" style="color:#4ade80" aria-hidden="true"></i> Node.js</span>
+                                    <span class="skill-level">Intermediate</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:76%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-gears" style="color:#94a3b8" aria-hidden="true"></i> Express.js</span>
+                                    <span class="skill-level">Intermediate</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:75%"></span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card skill-cat-card" data-track="development">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon blue-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+                            <h3>Databases</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-table" style="color:#38bdf8" aria-hidden="true"></i> MySQL</span>
+                                    <span class="skill-level">Proficient</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:80%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-leaf" style="color:#22c55e" aria-hidden="true"></i> MongoDB</span>
+                                    <span class="skill-level">Intermediate</span>
+                                </div>
+                                <div class="skill-bar"><span style="width:74%"></span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card skill-cat-card" data-track="operations">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon purple-icon"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></div>
+                            <h3>IT &amp; Technical Skills</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fab fa-linux" style="color:#fbbf24" aria-hidden="true"></i> Linux</span>
+                                    <span class="skill-level">Intermediate</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:72%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-network-wired" style="color:#38bdf8" aria-hidden="true"></i> Computer Networking</span>
+                                    <span class="skill-level">Intermediate</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:75%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-magnifying-glass-chart" style="color:#a78bfa" aria-hidden="true"></i> Troubleshooting</span>
+                                    <span class="skill-level">Proficient</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:82%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-vial-circle-check" style="color:#34d399" aria-hidden="true"></i> Software Testing</span>
+                                    <span class="skill-level">Intermediate</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:75%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-life-ring" style="color:#60a5fa" aria-hidden="true"></i> Application Support</span>
+                                    <span class="skill-level">Proficient</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:80%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fab fa-git-alt" style="color:#f97316" aria-hidden="true"></i> Git &amp; GitHub</span>
+                                    <span class="skill-level">Proficient</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:80%"></span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card skill-cat-card" data-track="operations">
+                        <div class="skill-cat-head">
+                            <div class="skill-cat-icon purple-icon"><i class="fas fa-people-group" aria-hidden="true"></i></div>
+                            <h3>Professional Skills</h3>
+                        </div>
+                        <div class="skill-list">
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-comments" style="color:#a78bfa" aria-hidden="true"></i> Communication</span>
+                                    <span class="skill-level">Strong</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:86%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-headset" style="color:#60a5fa" aria-hidden="true"></i> Customer Handling</span>
+                                    <span class="skill-level">Strong</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:85%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-lightbulb" style="color:#facc15" aria-hidden="true"></i> Problem Solving</span>
+                                    <span class="skill-level">Proficient</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:82%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-handshake" style="color:#34d399" aria-hidden="true"></i> Team Collaboration</span>
+                                    <span class="skill-level">Strong</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:85%"></span></div>
+                            </div>
+                            <div class="skill-row">
+                                <div class="skill-info">
+                                    <span><i class="fas fa-clock" style="color:#38bdf8" aria-hidden="true"></i> Time Management</span>
+                                    <span class="skill-level">Proficient</span>
+                                </div>
+                                <div class="skill-bar purple-bar"><span style="width:82%"></span></div>
+                            </div>
+                        </div>
+                    </article>
                 </div>
-                <div class="skills-category">
-                    <h3><i class="fas fa-tools"></i> Systems &amp; Tools</h3>
-                    <div class="skills-grid">
-                        <div class="skill-card"><i class="fab fa-linux" style="color: #f82c12;"></i> Linux</div>
-                        <div class="skill-card"><i class="fas fa-network-wired" style="color: #00a8cc;"></i> Networking</div>
-                        <div class="skill-card"><i class="fas fa-vial" style="color: #10b981;"></i> Software Testing</div>
-                        <div class="skill-card"><i class="fab fa-git-alt" style="color: #f05032;"></i> Git &amp; GitHub</div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Selected Work</span>
+                    <h2>Featured Projects</h2>
+                    <p class="section-desc">
+                        Core engineering projects showcasing full-stack architecture, AI workflows, and real-time alerting systems.
+                    </p>
+                </div>
+
+                <!-- Project Filter Bar -->
+                <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Projects</button>
+                    <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI Solutions</button>
+                    <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full Stack</button>
+                    <button type="button" class="filter-btn" data-filter="iot" role="tab" aria-selected="false">IoT &amp; Alerts</button>
+                </div>
+
+                <div class="featured-projects-grid" id="featuredProjectsGrid">
+                    <!-- Project 01: CareerBridge AI -->
+                    <article class="glass-card featured-card" data-category="ai fullstack">
+                        <div class="project-thumb">
+                            <img src="images/careerbridge-ai.jpg" alt="CareerBridge AI placement preparation dashboard showing ATS resume score, mock interviews, and coding readiness charts" loading="lazy">
+                            <span class="project-num">Project 01</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>CareerBridge AI</h3>
+                            <p class="project-desc">
+                                An AI-powered career and placement preparation platform designed to help students prepare systematically for recruitment drives with analytics, coding practice, and mock interviews.
+                            </p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Resume analysis &amp; ATS scoring</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> AI mock interview preparation</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Coding arena (Monaco Editor) &amp; aptitude tracks</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Placement readiness analytics &amp; RLS security</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>Next.js</span>
+                                <span>React</span>
+                                <span>Supabase</span>
+                                <span>Monaco Editor</span>
+                                <span>Generative AI</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-primary btn-sm readme-link" data-project="career-bridge-ai">
+                                    <i class="fas fa-eye" aria-hidden="true"></i> View Project
+                                </button>
+                                <a href="https://github.com/Dhanush-kumar-m/CareerBridge-AI" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 02: OpsMind AI -->
+                    <article class="glass-card featured-card" data-category="ai fullstack">
+                        <div class="project-thumb">
+                            <img src="images/opsmind-ai.jpg" alt="OpsMind AI enterprise SOP and RAG document search interface with document library and contextual answers" loading="lazy">
+                            <span class="project-num">Project 02</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>OpsMind AI</h3>
+                            <p class="project-desc">
+                                An intelligent enterprise SOP assistant using Retrieval-Augmented Generation (RAG) to help users search internal documentation and receive grounded, contextual answers.
+                            </p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> PDF parsing &amp; document library management</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Contextual RAG-based Q&amp;A</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> JWT-secured Express &amp; MongoDB backend</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> OpenAI API integration</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>React.js</span>
+                                <span>Node.js</span>
+                                <span>Express.js</span>
+                                <span>MongoDB</span>
+                                <span>OpenAI API</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-primary btn-sm readme-link" data-project="opsmind-ai">
+                                    <i class="fas fa-eye" aria-hidden="true"></i> View Project
+                                </button>
+                                <a href="https://github.com/Dhanush-kumar-m/OPSMIND-FRONTEND" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 03: AdVantage Gen AI -->
+                    <article class="glass-card featured-card" data-category="ai fullstack">
+                        <div class="project-thumb">
+                            <img src="images/advantage-gen.jpg" alt="AdVantage Gen AI marketing creative studio generating social ads, headlines, and hashtag campaigns from prompts" loading="lazy">
+                            <span class="project-num">Project 03</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>AdVantage Gen AI</h3>
+                            <p class="project-desc">
+                                An AI-powered advertising and creative generation platform built during full-stack development to simplify digital marketing content creation from a single prompt.
+                            </p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Single-prompt ad copy &amp; content generation</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Social media captions &amp; hashtag suggestions</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Creative workflow &amp; asset organization</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>React.js</span>
+                                <span>Node.js</span>
+                                <span>Express.js</span>
+                                <span>OpenAI API</span>
+                                <span>LLMs</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-primary btn-sm readme-link" data-project="advantage-gen-ai">
+                                    <i class="fas fa-eye" aria-hidden="true"></i> View Project
+                                </button>
+                                <a href="https://github.com/Dhanush-kumar-m" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub Profile
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 04: Flood Monitoring System -->
+                    <article class="glass-card featured-card" data-category="iot">
+                        <div class="project-thumb">
+                            <img src="images/flood-monitoring.jpg" alt="Flood Monitoring and Alert System IoT telemetry dashboard with water-level curve, threshold warnings, and SMS/Email dispatch logs" loading="lazy">
+                            <span class="project-num">Project 04</span>
+                        </div>
+                        <div class="project-body">
+                            <h3>Flood Monitoring &amp; Alert System</h3>
+                            <p class="project-desc">
+                                An automated IoT monitoring solution designed to track real-time water levels against safety thresholds and trigger emergency SMS and Email alerts.
+                            </p>
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Real-time water-level threshold tracking</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Automated SMS &amp; Email alert notifications</li>
+                                <li><i class="fas fa-check" aria-hidden="true"></i> Designed for flood-prone &amp; coastal safety</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span>IoT</span>
+                                <span>C++</span>
+                                <span>Node.js</span>
+                                <span>Twilio API</span>
+                            </div>
+                            <div class="project-actions">
+                                <button type="button" class="btn btn-primary btn-sm readme-link" data-project="flood-monitoring">
+                                    <i class="fas fa-eye" aria-hidden="true"></i> View Project
+                                </button>
+                                <a href="https://github.com/Dhanush-kumar-m" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub Profile
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Separate Section: Other Experiments (UI Clones & Frontend Builds) -->
+                <div class="experiments-block">
+                    <div class="experiments-header">
+                        <h3><i class="fas fa-flask" aria-hidden="true"></i> Other Experiments</h3>
+                        <p>Frontend practice builds, responsive UI clones, and web layout explorations.</p>
+                    </div>
+                    <div class="experiments-grid">
+                        <article class="glass-card exp-card">
+                            <div class="exp-top">
+                                <i class="fab fa-spotify exp-icon" style="color:#22c55e" aria-hidden="true"></i>
+                                <h4>Spotify UI Clone</h4>
+                            </div>
+                            <p>Music streaming dashboard with sidebar navigation, player controls, search, and playlist views.</p>
+                            <div class="exp-footer">
+                                <span class="exp-tech">HTML &bull; CSS &bull; JS</span>
+                                <div class="exp-links">
+                                    <a href="https://github.com/Dhanush-kumar-m/spotify-clone" target="_blank" rel="noopener noreferrer" aria-label="Spotify UI Clone GitHub"><i class="fab fa-github"></i></a>
+                                    <button type="button" class="exp-readme readme-link" data-project="spotify-clone" aria-label="View Spotify UI Clone README"><i class="fas fa-file-lines"></i></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="glass-card exp-card">
+                            <div class="exp-top">
+                                <i class="fab fa-instagram exp-icon" style="color:#ec4899" aria-hidden="true"></i>
+                                <h4>Instagram UI Clone</h4>
+                            </div>
+                            <p>Responsive social interface with feed layouts, stories carousel, reels view, and profile dashboard.</p>
+                            <div class="exp-footer">
+                                <span class="exp-tech">HTML &bull; CSS &bull; JS</span>
+                                <div class="exp-links">
+                                    <a href="https://github.com/Dhanush-kumar-m/instagram-clone" target="_blank" rel="noopener noreferrer" aria-label="Instagram UI Clone GitHub"><i class="fab fa-github"></i></a>
+                                    <button type="button" class="exp-readme readme-link" data-project="instagram-clone" aria-label="View Instagram UI Clone README"><i class="fas fa-file-lines"></i></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="glass-card exp-card">
+                            <div class="exp-top">
+                                <i class="fab fa-linkedin-in exp-icon" style="color:#38bdf8" aria-hidden="true"></i>
+                                <h4>LinkedIn UI Clone</h4>
+                            </div>
+                            <p>Professional networking layout featuring job listings, connection requests, chat boxes, and feeds.</p>
+                            <div class="exp-footer">
+                                <span class="exp-tech">HTML &bull; CSS &bull; JS</span>
+                                <div class="exp-links">
+                                    <a href="https://github.com/Dhanush-kumar-m/linkedin-clone" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn UI Clone GitHub"><i class="fab fa-github"></i></a>
+                                    <button type="button" class="exp-readme readme-link" data-project="linkedin-clone" aria-label="View LinkedIn UI Clone README"><i class="fas fa-file-lines"></i></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="glass-card exp-card">
+                            <div class="exp-top">
+                                <i class="fas fa-play exp-icon" style="color:#ef4444" aria-hidden="true"></i>
+                                <h4>Netflix UI Clone</h4>
+                            </div>
+                            <p>Streaming interface with hero banners, watchlist filters, profile selectors, and responsive grids.</p>
+                            <div class="exp-footer">
+                                <span class="exp-tech">HTML &bull; CSS &bull; JS</span>
+                                <div class="exp-links">
+                                    <a href="https://github.com/Dhanush-kumar-m/netflix" target="_blank" rel="noopener noreferrer" aria-label="Netflix UI Clone GitHub"><i class="fab fa-github"></i></a>
+                                    <button type="button" class="exp-readme readme-link" data-project="netflix" aria-label="View Netflix UI Clone README"><i class="fas fa-file-lines"></i></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="glass-card exp-card">
+                            <div class="exp-top">
+                                <i class="fas fa-shopping-cart exp-icon" style="color:#60a5fa" aria-hidden="true"></i>
+                                <h4>Ecommerce Store</h4>
+                            </div>
+                            <p>Online store frontend with dynamic product filters, cart counters, wishlist, and detail views.</p>
+                            <div class="exp-footer">
+                                <span class="exp-tech">HTML &bull; CSS &bull; JS</span>
+                                <div class="exp-links">
+                                    <a href="https://github.com/Dhanush-kumar-m/ecommerce" target="_blank" rel="noopener noreferrer" aria-label="Ecommerce Store GitHub"><i class="fab fa-github"></i></a>
+                                    <button type="button" class="exp-readme readme-link" data-project="ecommerce" aria-label="View Ecommerce Store README"><i class="fas fa-file-lines"></i></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="glass-card exp-card">
+                            <div class="exp-top">
+                                <i class="fas fa-utensils exp-icon" style="color:#f59e0b" aria-hidden="true"></i>
+                                <h4>Restaurant Directory</h4>
+                            </div>
+                            <p>Food discovery dashboard featuring restaurant listings, menus, ordering cards, and ratings.</p>
+                            <div class="exp-footer">
+                                <span class="exp-tech">HTML &bull; CSS &bull; JS</span>
+                                <div class="exp-links">
+                                    <a href="https://github.com/Dhanush-kumar-m/restaurant" target="_blank" rel="noopener noreferrer" aria-label="Restaurant Directory GitHub"><i class="fab fa-github"></i></a>
+                                    <button type="button" class="exp-readme readme-link" data-project="restaurant" aria-label="View Restaurant Directory README"><i class="fas fa-file-lines"></i></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="glass-card exp-card">
+                            <div class="exp-top">
+                                <i class="fas fa-graduation-cap exp-icon" style="color:#a78bfa" aria-hidden="true"></i>
+                                <h4>Tap Academy Clone</h4>
+                            </div>
+                            <p>Education portal layout with course packages, reviews, placement grids, and inquiry dialogs.</p>
+                            <div class="exp-footer">
+                                <span class="exp-tech">HTML &bull; CSS &bull; JS</span>
+                                <div class="exp-links">
+                                    <a href="https://github.com/Dhanush-kumar-m/Tap-colne" target="_blank" rel="noopener noreferrer" aria-label="Tap Academy Clone GitHub"><i class="fab fa-github"></i></a>
+                                    <button type="button" class="exp-readme readme-link" data-project="tap-academy-clone" aria-label="View Tap Academy Clone README"><i class="fas fa-file-lines"></i></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="glass-card exp-card">
+                            <div class="exp-top">
+                                <i class="fas fa-rocket exp-icon" style="color:#38bdf8" aria-hidden="true"></i>
+                                <h4>NovaTech Agency</h4>
+                            </div>
+                            <p>Digital agency landing page with glassmorphic cards, scroll effects, and FAQ accordions.</p>
+                            <div class="exp-footer">
+                                <span class="exp-tech">HTML &bull; CSS &bull; JS</span>
+                                <div class="exp-links">
+                                    <a href="https://github.com/Dhanush-kumar-m/novatech" target="_blank" rel="noopener noreferrer" aria-label="NovaTech Agency GitHub"><i class="fab fa-github"></i></a>
+                                    <button type="button" class="exp-readme readme-link" data-project="novatech" aria-label="View NovaTech Agency README"><i class="fas fa-file-lines"></i></button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="glass-card exp-card">
+                            <div class="exp-top">
+                                <i class="fas fa-calendar-days exp-icon" style="color:#c084fc" aria-hidden="true"></i>
+                                <h4>Festx 2026 Landing</h4>
+                            </div>
+                            <p>Event landing page with schedules, registration flow, countdown timers, and speaker listings.</p>
+                            <div class="exp-footer">
+                                <span class="exp-tech">HTML &bull; CSS &bull; JS</span>
+                                <div class="exp-links">
+                                    <a href="https://github.com/Dhanush-kumar-m/fest-2026" target="_blank" rel="noopener noreferrer" aria-label="Festx 2026 GitHub"><i class="fab fa-github"></i></a>
+                                    <button type="button" class="exp-readme readme-link" data-project="fest-2026" aria-label="View Festx 2026 README"><i class="fas fa-file-lines"></i></button>
+                                </div>
+                            </div>
+                        </article>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section id="projects" class="reveal">
-            <h2>Featured Projects</h2>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-user-graduate"></i></div>
-                    <h3>CareerBridge AI</h3>
-                    <p>
-                        Built an AI-powered placement preparation platform featuring company-specific hiring tracks,
-                        aptitude and coding practice modules, placement readiness analytics, ATS resume scoring,
-                        and interactive AI mock interviews.
+        <!-- Professional Experience Section -->
+        <section id="experience" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Work History</span>
+                    <h2>Professional Experience</h2>
+                    <p class="section-desc">
+                        Hands-on exposure across customer voice support, full-stack development, web delivery, and MySQL database management.
                     </p>
-                    <div class="project-tech">
-                        <span>Next.js</span>
-                        <span>React.js</span>
-                        <span>TypeScript</span>
-                        <span>Tailwind CSS</span>
-                        <span>Generative AI</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/CareerBridge-AI" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="career-bridge-ai"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
                 </div>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-brain"></i></div>
-                    <h3>OpsMind AI</h3>
-                    <p>
-                        Built an AI-powered Standard Operating Procedure (SOP) assistant using Retrieval-Augmented
-                        Generation (RAG) architecture for semantic document chunking, vector search, and
-                        grounded contextual question answering.
-                    </p>
-                    <div class="project-tech">
-                        <span>Generative AI</span>
-                        <span>RAG</span>
-                        <span>React.js</span>
-                        <span>Python</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/OPSMIND-FRONTEND" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="opsmind-ai"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
+                <div class="timeline">
+                    <article class="timeline-item" data-track="operations">
+                        <div class="timeline-dot purple-dot" aria-hidden="true"></div>
+                        <div class="glass-card timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-badge purple-badge">Current &bull; Part-Time</span>
+                                <span class="timeline-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> Present &bull; Bengaluru, India</span>
+                            </div>
+                            <h3>Fives Digital</h3>
+                            <p class="role-title">Customer Support Officer &ndash; Voice</p>
+                            <ul class="exp-bullets">
+                                <li>Handle customer enquiries through voice support in English and Tamil.</li>
+                                <li>Communicate clearly with customers and assist with accurate query resolution and follow-up.</li>
+                                <li>Continuously strengthen customer-handling, active listening, and practical problem-solving skills.</li>
+                            </ul>
+                        </div>
+                    </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-rectangle-ad"></i></div>
-                    <h3>AdVantage Gen AI</h3>
-                    <p>
-                        Designed an AI-driven marketing and content workflow platform built during full-stack
-                        development, generating branding copy, social captions, hashtags, and campaign assets
-                        from a single user prompt.
-                    </p>
-                    <div class="project-tech">
-                        <span>LLMs</span>
-                        <span>React.js</span>
-                        <span>Node.js</span>
-                        <span>OpenAI API</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="advantage-gen-ai"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
+                    <article class="timeline-item" data-track="development">
+                        <div class="timeline-dot blue-dot" aria-hidden="true"></div>
+                        <div class="glass-card timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-badge blue-badge">Internship</span>
+                                <span class="timeline-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> Dec 2025 &ndash; Mar 2026 &bull; Bengaluru, India</span>
+                            </div>
+                            <h3>Infotact Solutions</h3>
+                            <p class="role-title">Full Stack Development Intern</p>
+                            <ul class="exp-bullets">
+                                <li>Developed full-stack web application modules using React.js, Node.js, Express.js, and MongoDB.</li>
+                                <li>Contributed to AI-powered content generation, document management, and interactive chatbot workflows.</li>
+                                <li>Collaborated with engineering teammates to deliver cohesive frontend interfaces and backend APIs.</li>
+                            </ul>
+                            <div class="inline-tags">
+                                <span>React.js</span><span>Node.js</span><span>Express.js</span><span>MongoDB</span>
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-water"></i></div>
-                    <h3>Flood Monitoring &amp; Alert System</h3>
-                    <p>
-                        Developed an automated water-level monitoring and alerting system that tracks threshold
-                        breaches and dispatches real-time SMS and Email notifications to improve safety
-                        in flood-prone and coastal regions.
-                    </p>
-                    <div class="project-tech">
-                        <span>IoT</span>
-                        <span>C++</span>
-                        <span>Node.js</span>
-                        <span>Twilio</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="flood-monitoring"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
+                    <article class="timeline-item" data-track="development">
+                        <div class="timeline-dot blue-dot" aria-hidden="true"></div>
+                        <div class="glass-card timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-badge blue-badge">Internship</span>
+                                <span class="timeline-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> Jun 2024 &ndash; Jul 2024 &bull; Coimbatore, India</span>
+                            </div>
+                            <h3>Nandha Info Tech</h3>
+                            <p class="role-title">Web Development Intern</p>
+                            <ul class="exp-bullets">
+                                <li>Applied core frontend web technologies to build and style responsive web pages.</li>
+                                <li>Collaborated within a team project to design, develop, and deliver a functional website.</li>
+                            </ul>
+                            <div class="inline-tags">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Team Delivery</span>
+                            </div>
+                        </div>
+                    </article>
 
-                <!-- Clone & Full Stack Web Projects -->
-                <div class="project-card">
-                    <div class="project-icon"><i class="fab fa-spotify"></i></div>
-                    <h3>Spotify UI Clone</h3>
-                    <p>
-                        A premium music streaming web dashboard with sidebar navigation, music player controls, responsive search views, playlist detail views, and interactive track queues.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Audio UI</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/spotify-clone" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="spotify-clone"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fab fa-instagram"></i></div>
-                    <h3>Instagram UI Clone</h3>
-                    <p>
-                        A highly detailed, responsive social media interface featuring feed layouts, stories carousel, search, explorer grid, reels player, direct messaging, and interactive profile dashboards.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Flexbox/Grid</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/instagram-clone" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="instagram-clone"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fab fa-linkedin-in"></i></div>
-                    <h3>LinkedIn UI Clone</h3>
-                    <p>
-                        A responsive professional networking layout featuring job listings feed, connect request lists, interactive chat boxes, profile builders, and dynamic notification drawers.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Web Layouts</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/linkedin-clone" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="linkedin-clone"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-play"></i></div>
-                    <h3>Netflix UI Clone</h3>
-                    <p>
-                        A streaming site interface with dynamic landing page categories, cinematic hero banners, interactive watchlist filters, profile selectors, and responsive video display grids.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Media Queries</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/netflix" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="netflix"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-shopping-cart"></i></div>
-                    <h3>Ecommerce Store</h3>
-                    <p>
-                        A full online store frontend featuring dynamic product list filters, interactive shopping cart counts, wishlist tracking, and a detailed product breakdown page.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Product Filters</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/ecommerce" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="ecommerce"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-utensils"></i></div>
-                    <h3>Restaurant Directory</h3>
-                    <p>
-                        A food discovery and ordering dashboard with responsive restaurant lists, menus, and ordering cards, alongside detailed review ratings.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Ordering UI</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/restaurant" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="restaurant"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h3>Tap Academy Clone</h3>
-                    <p>
-                        An educational agency portal clone showing course packages, responsive reviews, placement grids, and smooth course inquiry dialogs.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Interactive UI</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/Tap-colne" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="tap-academy-clone"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-rocket"></i></div>
-                    <h3>NovaTech Agency</h3>
-                    <p>
-                        A modern digital agency landing page built with glassmorphic cards, service descriptions, scroll effects, responsive header, and FAQ accordion menus.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Glassmorphism</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/novatech" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="novatech"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="project-icon"><i class="fas fa-calendar-alt"></i></div>
-                    <h3>Festx 2026 Landing</h3>
-                    <p>
-                        A vibrant event celebration landing page showing schedule timetables, event registration, countdown timers, and speaker details.
-                    </p>
-                    <div class="project-tech">
-                        <span>HTML5</span>
-                        <span>CSS3</span>
-                        <span>JavaScript</span>
-                        <span>Countdown API</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/Dhanush-kumar-m/fest-2026" target="_blank"><i class="fab fa-github"></i> GitView</a>
-                        <a href="#" class="readme-link" data-project="fest-2026"><i class="fas fa-file-alt"></i> README</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="internships" class="reveal">
-            <h2>Professional Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date"><i class="far fa-calendar-alt"></i> Present • Part-Time • Bangalore</span>
-                        <h3>Fives Digital</h3>
-                        <h4 class="role-title">Customer Support Officer – Voice</h4>
-                        <p>
-                            Handling customer voice support interactions, resolving queries clearly and professionally
-                            in English and Tamil while maintaining service quality and timely issue follow-up.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date"><i class="far fa-calendar-alt"></i> Jan 2026 – Mar 2026 • Bangalore</span>
-                        <h3>Infotact Solutions</h3>
-                        <h4 class="role-title">Full-Stack Web Development Intern</h4>
-                        <p>
-                            Developed scalable full-stack web applications using React.js, Node.js, Express.js, and MongoDB,
-                            focusing on AI-powered content generation, document management, and chatbot solutions.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date"><i class="far fa-calendar-alt"></i> Jun 2024 – Jul 2024 • Coimbatore</span>
-                        <h3>Nandha Info Tech</h3>
-                        <h4 class="role-title">Web Development Intern</h4>
-                        <p>
-                            Applied core web development technologies and collaborated within a team project
-                            to design, develop, and deliver a functional website.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <span class="timeline-date"><i class="far fa-calendar-alt"></i> Dec 2022 – Jan 2023 • Bangalore</span>
-                        <h3>Skilled Answer Info Tech</h3>
-                        <h4 class="role-title">Database &amp; Web Development Intern</h4>
-                        <p>
-                            Worked on MySQL database management and built a functional website combining
-                            custom code and no-code development tools.
-                        </p>
-                    </div>
+                    <article class="timeline-item" data-track="development">
+                        <div class="timeline-dot blue-dot" aria-hidden="true"></div>
+                        <div class="glass-card timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-badge blue-badge">Internship</span>
+                                <span class="timeline-date"><i class="far fa-calendar-alt" aria-hidden="true"></i> Dec 2022 &ndash; Jan 2023 &bull; Bengaluru, India</span>
+                            </div>
+                            <h3>Skilled Answer Info Tech</h3>
+                            <p class="role-title">Database &amp; Web Development Intern</p>
+                            <ul class="exp-bullets">
+                                <li>Worked on MySQL database management to support structured website data storage.</li>
+                                <li>Built a functional website combining custom code and no-code development tools.</li>
+                            </ul>
+                            <div class="inline-tags">
+                                <span>MySQL</span><span>Database Management</span><span>Web Development</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- Certifications Section -->
-        <section id="certificates" class="reveal">
-            <h2>Certifications</h2>
-            <div class="cert-grid">
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fab fa-java"></i></div>
-                    <h3>Java Full Stack Web Development</h3>
-                    <p>Successfully completed comprehensive course training at Tap Academy covering Core Java, Spring Boot, React, and MySQL.</p>
-                    <a href="https://drive.google.com/file/d/1WZUZkMYXgCLsKNx-cZXtzEaDr3dNQtiX/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
-                    </a>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <h3>Training Certificate</h3>
-                    <p>Completed intensive training in modern technologies and software development methods.</p>
-                    <a href="https://drive.google.com/file/d/1UPx4nwHQ4pZEl3L29PIw-2zVAlVzhvxo/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
-                    </a>
+        <section id="certificates" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Verified Credentials</span>
+                    <h2>Certifications</h2>
+                    <p class="section-desc">
+                        Official course, internship, cloud, and technical training certificates with verifiable IDs.
+                    </p>
                 </div>
 
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-file-contract"></i></div>
-                    <h3>Internship Certificate</h3>
-                    <p>Recognized for hands-on contributions and skill development in full stack engineering.</p>
-                    <a href="https://drive.google.com/file/d/1p4PE0tI5KWZNlV-plyn2-Tv4e0_1cfvl/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
-                    </a>
-                </div>
+                <div class="certs-grid">
+                    <article class="glass-card cert-card">
+                        <div class="cert-preview cert-java">
+                            <i class="fab fa-java" aria-hidden="true"></i>
+                            <span class="cert-org-pill">Tap Academy</span>
+                        </div>
+                        <div class="cert-body">
+                            <h3>Java Full Stack Web Development</h3>
+                            <p class="cert-issuer">Tap Academy &bull; Certificate of Completion</p>
+                            <p class="cert-date"><i class="far fa-calendar-check" aria-hidden="true"></i> 07 Nov 2026 &bull; Cert No: 18497</p>
+                            <div class="cert-actions">
+                                <a href="./certificates/Dhanushkumar%20M-TapAcademy.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> View Certificate
+                                </a>
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fas fa-microchip"></i></div>
-                    <h3>IoT Certificate</h3>
-                    <p>Successfully completed professional training in IoT architectures and implementations.</p>
-                    <a href="https://drive.google.com/file/d/1EcPp39jlEc4gdinCI31iE3_fOpnxURg7/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
-                    </a>
-                </div>
+                    <article class="glass-card cert-card">
+                        <div class="cert-preview cert-infotact">
+                            <i class="fas fa-certificate" aria-hidden="true"></i>
+                            <span class="cert-org-pill">Infotact Solutions</span>
+                        </div>
+                        <div class="cert-body">
+                            <h3>Certificate of Internship &ndash; Web Development</h3>
+                            <p class="cert-issuer">Infotact Solutions (Supported by DevsIndia)</p>
+                            <p class="cert-date"><i class="far fa-calendar-check" aria-hidden="true"></i> 25 Dec 2025 &ndash; 25 Mar 2026 &bull; ID: 925dc01112b8</p>
+                            <div class="cert-actions">
+                                <a href="./certificates/Dhanushkumar%20M-Internship.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> View Certificate
+                                </a>
+                            </div>
+                        </div>
+                    </article>
 
-                <div class="cert-card">
-                    <div class="cert-icon"><i class="fab fa-aws"></i></div>
-                    <h3>AWS Cloud Foundations</h3>
-                    <p>Acquired foundational understanding of AWS Cloud services, security, and architectures.</p>
-                    <a href="https://drive.google.com/file/d/1wT0o-C7efI61Ky9L6vP6BciU-HGCeXCK/view?usp=drive_link" target="_blank" class="cert-link">
-                        View Certificate <i class="fas fa-chevron-right"></i>
-                    </a>
+                    <article class="glass-card cert-card">
+                        <div class="cert-preview cert-training">
+                            <i class="fas fa-award" aria-hidden="true"></i>
+                            <span class="cert-org-pill">Infotact Solutions</span>
+                        </div>
+                        <div class="cert-body">
+                            <h3>Certificate of Training &ndash; Web Development</h3>
+                            <p class="cert-issuer">Infotact Solutions (ISO 9001:2015)</p>
+                            <p class="cert-date"><i class="far fa-calendar-check" aria-hidden="true"></i> 25 Dec 2025 &ndash; 25 Mar 2026 &bull; ID: 925dc01112b8</p>
+                            <div class="cert-actions">
+                                <a href="./certificates/Dhanushkumar%20M-Training.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> View Certificate
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card cert-card">
+                        <div class="cert-preview cert-aws">
+                            <i class="fab fa-aws" aria-hidden="true"></i>
+                            <span class="cert-org-pill">AWS Academy</span>
+                        </div>
+                        <div class="cert-body">
+                            <h3>AWS Academy Graduate &ndash; Cloud Foundations</h3>
+                            <p class="cert-issuer">AWS Academy &bull; 20 Hours Training Badge</p>
+                            <p class="cert-date"><i class="far fa-calendar-check" aria-hidden="true"></i> 28 Oct 2025</p>
+                            <div class="cert-actions">
+                                <a href="./certificates/Dhanush%20Kumar%202%20certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> View Certificate
+                                </a>
+                                <a href="https://www.credly.com/go/CBaZBzbA" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                    Credly
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card cert-card">
+                        <div class="cert-preview cert-iot">
+                            <i class="fas fa-microchip" aria-hidden="true"></i>
+                            <span class="cert-org-pill">Great Learning</span>
+                        </div>
+                        <div class="cert-body">
+                            <h3>What is IoT? &ndash; Course Completion</h3>
+                            <p class="cert-issuer">Great Learning Academy</p>
+                            <p class="cert-date"><i class="far fa-calendar-check" aria-hidden="true"></i> May 2024 &bull; Verify: NIMYFZGC</p>
+                            <div class="cert-actions">
+                                <a href="./certificates/Dhanush%20Kumar%201%20certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> View Certificate
+                                </a>
+                                <a href="https://verify.mygreatlearning.com/NIMYFZGC" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                    Verify
+                                </a>
+                            </div>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
-        <!-- Direct HR Contact Section -->
-        <section id="direct-hire" class="reveal">
-            <div class="hire-banner">
-                <span class="hire-badge"><i class="fas fa-briefcase"></i> Open to Immediate Joining • Bangalore &amp; Relocation</span>
-                <h2>Interested in Hiring Me?</h2>
-                <p>
-                    Available for <strong>Software Engineer</strong>, <strong>Full-Stack Developer</strong>,
-                    <strong>Software Testing / IT</strong>, and <strong>Customer Support (Voice &amp; Non-Voice)</strong> roles.
-                    Reach out in one click—no forms required.
-                </p>
-                <div class="hire-actions">
-                    <a href="mailto:kumardhanush6494@gmail.com?subject=Interview%20Invitation%20-%20Dhanush%20Kumar%20M" class="btn">
-                        <i class="fas fa-paper-plane"></i> Send Direct Email
-                    </a>
-                    <button type="button" class="btn secondary-btn" id="copyEmailBtn" data-email="kumardhanush6494@gmail.com">
-                        <i class="far fa-copy"></i> <span>Copy: kumardhanush6494@gmail.com</span>
-                    </button>
-                    <a href="tel:+918637431104" class="btn secondary-btn">
-                        <i class="fas fa-phone"></i> +91 86374 31104
-                    </a>
+
+        <!-- Resume Download Section -->
+        <section id="resumes" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Tailored Documents</span>
+                    <h2>Download Resume</h2>
+                    <p class="section-desc">
+                        Two dedicated, ATS-friendly one-page resumes tailored for IT technical roles and non-coding IT/support roles.
+                    </p>
+                </div>
+
+                <div class="resumes-grid">
+                    <article class="glass-card resume-card resume-blue">
+                        <div class="resume-top">
+                            <div class="pathway-icon blue-icon"><i class="fas fa-file-code" aria-hidden="true"></i></div>
+                            <span class="pathway-label">Resume 01</span>
+                        </div>
+                        <h3>IT Technical Resume</h3>
+                        <p>Highlights full-stack development, Java, React.js, Node.js, databases, software testing, and key technical projects.</p>
+                        <ul class="role-tags">
+                            <li>Full Stack Developer</li>
+                            <li>React Developer</li>
+                            <li>Java Developer</li>
+                            <li>Software Tester</li>
+                            <li>QA Engineer</li>
+                            <li>IT Operations</li>
+                        </ul>
+                        <div class="resume-actions">
+                            <a href="./public/resumes/dhanush-it-resume.pdf" download="Dhanush-Kumar-M-IT-Resume.pdf" class="btn btn-primary">
+                                <i class="fas fa-download" aria-hidden="true"></i> Download IT Resume
+                            </a>
+                            <a href="./public/resumes/dhanush-it-resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                                <i class="fas fa-eye" aria-hidden="true"></i> Preview
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="glass-card resume-card resume-purple">
+                        <div class="resume-top">
+                            <div class="pathway-icon purple-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></div>
+                            <span class="pathway-label purple-label">Resume 02</span>
+                        </div>
+                        <h3>Non-Coding IT &amp; Support Resume</h3>
+                        <p>Emphasizes Fives Digital voice customer support, troubleshooting, Linux, networking, communication, and operations.</p>
+                        <ul class="role-tags">
+                            <li>Technical Support Engineer</li>
+                            <li>Application Support Analyst</li>
+                            <li>IT Support</li>
+                            <li>Operations Analyst</li>
+                            <li>Customer Success Executive</li>
+                        </ul>
+                        <div class="resume-actions">
+                            <a href="./public/resumes/dhanush-support-resume.pdf" download="Dhanush-Kumar-M-Support-Resume.pdf" class="btn btn-purple">
+                                <i class="fas fa-download" aria-hidden="true"></i> Download Support Resume
+                            </a>
+                            <a href="./public/resumes/dhanush-support-resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                                <i class="fas fa-eye" aria-hidden="true"></i> Preview
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Get In Touch</span>
+                    <h2>Let&rsquo;s Work Together</h2>
+                    <p class="section-desc">
+                        Open to full-time opportunities in Bengaluru (and relocation) across software engineering, QA, technical support, and IT operations.
+                    </p>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-info-col">
+                        <div class="glass-card contact-card">
+                            <div class="contact-icon blue-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Email</h3>
+                                <a href="mailto:kumardhanush6494@gmail.com?subject=Hiring%20Opportunity%20-%20Dhanush%20Kumar%20M">kumardhanush6494@gmail.com</a>
+                                <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="kumardhanush6494@gmail.com">
+                                    <i class="far fa-copy" aria-hidden="true"></i> <span>Copy Email</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card contact-card">
+                            <div class="contact-icon purple-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Phone</h3>
+                                <a href="tel:+918637431104">+91 86374 31104</a>
+                            </div>
+                        </div>
+
+                        <div class="glass-card contact-card">
+                            <div class="contact-icon blue-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Location</h3>
+                                <p>Bengaluru, India</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-social-row">
+                            <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" rel="noopener noreferrer" class="glass-card social-box">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/Dhanush-kumar-m" target="_blank" rel="noopener noreferrer" class="glass-card social-box">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                                <span>GitHub</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass-card contact-form-card">
+                        <h3>Send a Message</h3>
+                        <p class="form-sub">Send a message directly—or reach out instantly via WhatsApp or Email.</p>
+
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="form-row">
+                                <div class="field-group">
+                                    <label for="formName">Full Name</label>
+                                    <input type="text" id="formName" name="name" placeholder="Your full name" required>
+                                </div>
+                                <div class="field-group">
+                                    <label for="formEmail">Email Address</label>
+                                    <input type="email" id="formEmail" name="email" placeholder="you@company.com" required>
+                                </div>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="formSubject">Subject</label>
+                                <input type="text" id="formSubject" name="subject" placeholder="Hiring Opportunity / Role Discussion" required>
+                            </div>
+
+                            <div class="field-group">
+                                <label for="formMessage">Message</label>
+                                <textarea id="formMessage" name="message" rows="5" placeholder="Share role details, interview availability, or your message..." required></textarea>
+                            </div>
+
+                            <input type="hidden" name="_subject" value="New Portfolio Inquiry - DHANUSH.DEV">
+                            <input type="hidden" name="_captcha" value="false">
+
+                            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+                            <div class="form-submit-row">
+                                <button type="submit" class="btn btn-primary send-btn">
+                                    <i class="fas fa-paper-plane" aria-hidden="true"></i> <span>Send Message</span>
+                                </button>
+                                <a href="https://wa.me/918637431104" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                                </a>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <p>© 2026 Dhanush Kumar M • Software Engineer • All Rights Reserved</p>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#home" class="logo"><span class="logo-dot"></span>DHANUSH<span class="logo-accent">.DEV</span></a>
+                <p>&copy; 2026 Dhanush Kumar M &bull; Bengaluru, India</p>
+            </div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#resumes">Resumes</a>
+                <a href="#contact">Contact</a>
+            </div>
             <div class="footer-socials">
-                <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/Dhanush-kumar-m" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/Dhanush-kumar-m" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 <a href="mailto:kumardhanush6494@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Floating Direct Email Button -->
-    <a id="emailFloatBtn" href="mailto:kumardhanush6494@gmail.com?subject=Hiring%20Opportunity%20-%20Dhanush%20Kumar%20M" aria-label="Email Dhanush Directly" title="Email kumardhanush6494@gmail.com">
-        <i class="fas fa-envelope"></i>
-    </a>
+    <!-- Back to Top Button -->
+    <button type="button" id="backToTop" class="back-to-top" aria-label="Back to Top" title="Back to Top">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
-    <!-- README Modal -->
-    <div id="readmeModal" class="modal">
+    <!-- Project README / Details Modal -->
+    <div id="readmeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="modalTitle">Project Documentation</h3>
-                <button class="modal-close" id="closeReadmeModal" aria-label="Close modal">&times;</button>
+                <button type="button" class="modal-close" id="closeReadmeModal" aria-label="Close modal">&times;</button>
             </div>
-            <div class="modal-body" id="modalBody">
-                <!-- Markdown content will be loaded here -->
-            </div>
+            <div class="modal-body" id="modalBody"></div>
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="script.js"></script>
 </body>

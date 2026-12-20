@@ -3,50 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact Dhanush Kumar M - 2026 B.E. CSE Graduate, Full-Stack & AI Developer. Direct email, phone, LinkedIn, and GitHub.">
-    <title>Contact | Dhanush Kumar M</title>
-    
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="style.css">
+    <title>Contact | Dhanush Kumar M | Full Stack Developer &amp; IT Support</title>
+    <meta name="description" content="Contact Dhanush Kumar M in Bengaluru for Full Stack Developer, QA Testing, Technical Support, Application Support, and IT Operations roles.">
+    <link rel="canonical" href="https://dhanush-portfolio-jet.vercel.app/contact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact Dhanush Kumar M | DHANUSH.DEV">
+    <meta property="og:description" content="Reach out for software development, QA testing, technical support, and IT operations opportunities in Bengaluru.">
+    <meta property="og:image" content="https://dhanush-portfolio-jet.vercel.app/images/og-cover.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="dark">
 
-    <!-- MNC-Grade Architectural Grid & Smooth Aurora Background -->
-    <div class="nexus-bg" id="nexusBg" aria-hidden="true">
-        <div class="nexus-base"></div>
-        <div class="nexus-grid"></div>
-        <div class="nexus-aurora nexus-aurora-1"></div>
-        <div class="nexus-aurora nexus-aurora-2"></div>
-        <div class="nexus-ambient"></div>
+    <div class="bg-stage" id="bgStage" aria-hidden="true">
+        <div class="bg-base"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-aurora bg-aurora-blue"></div>
+        <div class="bg-aurora bg-aurora-purple"></div>
     </div>
-
-    <!-- Mouse spotlight glow background -->
     <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
-    
-    <!-- Subtle Floating Light Particles -->
     <canvas id="particleCanvas" aria-hidden="true"></canvas>
 
-    <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary Navigation">
         <div class="nav-container">
-            <a href="index.html" class="logo">Dhanushkumar</a>
-            
+            <a href="index.html" class="logo"><span class="logo-dot"></span>DHANUSH<span class="logo-accent">.DEV</span></a>
             <div class="nav-links" id="navLinks">
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="index.html#about" class="nav-link">About</a>
                 <a href="index.html#skills" class="nav-link">Skills</a>
                 <a href="index.html#projects" class="nav-link">Projects</a>
-                <a href="index.html#internships" class="nav-link">Experience</a>
+                <a href="index.html#experience" class="nav-link">Experience</a>
+                <a href="index.html#resumes" class="nav-link">Resumes</a>
                 <a href="contact.html" class="nav-link active">Contact</a>
             </div>
-
             <div class="nav-actions">
-                <button id="themeBtn" aria-label="Toggle Theme">🌙</button>
-                <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation Menu">
+                <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle Light or Dark Mode">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="navLinks">
                     <span class="bar"></span>
                     <span class="bar"></span>
                     <span class="bar"></span>
@@ -55,142 +53,107 @@
         </div>
     </nav>
 
-    <!-- Small Hero Section -->
-    <header class="hero small-hero">
-        <div class="hero-content reveal">
-            <h1>Let's Connect</h1>
-            <p>
-                2026 B.E. CSE Graduate based in Bangalore — open to Software Engineering, Full-Stack,
-                IT Support/Testing, and Customer Support Officer (Voice &amp; Non-Voice) roles.
-            </p>
-        </div>
-    </header>
+    <main class="contact-page-main">
+        <section class="section reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Direct Connection</span>
+                    <h1 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:0.6rem;">Let&rsquo;s Connect</h1>
+                    <p class="section-desc">
+                        Computer Science graduate in Bengaluru open to Software Development, QA Testing, Technical Support, Application Support, and IT Operations roles.
+                    </p>
+                </div>
 
-    <main class="contact-main">
-        <!-- Contact Grid -->
-        <section id="contact-section" class="reveal">
-            <div class="contact-grid">
-                <!-- Contact Cards -->
-                <div class="contact-info-container">
-                    <h2>Reach Out</h2>
-                    <p class="section-subtitle">Feel free to connect via any of these professional channels.</p>
-                    
-                    <div class="contact-cards">
-                        <div class="contact-item-card">
-                            <div class="contact-icon-wrapper"><i class="fas fa-envelope"></i></div>
-                            <div class="contact-details">
-                                <h3>Direct Email (Fastest)</h3>
-                                <a href="mailto:kumardhanush6494@gmail.com?subject=Hiring%20Opportunity%20-%20Dhanush%20Kumar%20M" class="contact-link">kumardhanush6494@gmail.com</a>
-                                <button type="button" class="copy-inline-btn" id="copyEmailBtn" data-email="kumardhanush6494@gmail.com">
-                                    <i class="far fa-copy"></i> <span>Copy Email</span>
+                <div class="contact-layout">
+                    <div class="contact-info-col">
+                        <div class="glass-card contact-card">
+                            <div class="contact-icon blue-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Email</h3>
+                                <a href="mailto:kumardhanush6494@gmail.com?subject=Hiring%20Opportunity%20-%20Dhanush%20Kumar%20M">kumardhanush6494@gmail.com</a>
+                                <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="kumardhanush6494@gmail.com">
+                                    <i class="far fa-copy" aria-hidden="true"></i> <span>Copy Email</span>
                                 </button>
                             </div>
                         </div>
-
-                        <div class="contact-item-card">
-                            <div class="contact-icon-wrapper"><i class="fas fa-phone"></i></div>
-                            <div class="contact-details">
-                                <h3>Phone Number</h3>
-                                <a href="tel:+918637431104" class="contact-link">+91 86374 31104</a>
+                        <div class="glass-card contact-card">
+                            <div class="contact-icon purple-icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Phone</h3>
+                                <a href="tel:+918637431104">+91 86374 31104</a>
                             </div>
                         </div>
-
-                        <div class="contact-item-card">
-                            <div class="contact-icon-wrapper"><i class="fab fa-linkedin-in"></i></div>
-                            <div class="contact-details">
-                                <h3>LinkedIn Profile</h3>
-                                <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" class="contact-link">Connect on LinkedIn</a>
+                        <div class="glass-card contact-card">
+                            <div class="contact-icon blue-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></div>
+                            <div>
+                                <h3>Location</h3>
+                                <p>Bengaluru, India</p>
                             </div>
                         </div>
-
-                        <div class="contact-item-card">
-                            <div class="contact-icon-wrapper"><i class="fab fa-github"></i></div>
-                            <div class="contact-details">
-                                <h3>GitHub Portfolio</h3>
-                                <a href="https://github.com/Dhanush-kumar-m" target="_blank" class="contact-link">View Projects & Repos</a>
-                            </div>
+                        <div class="contact-social-row">
+                            <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" rel="noopener noreferrer" class="glass-card social-box">
+                                <i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span>
+                            </a>
+                            <a href="https://github.com/Dhanush-kumar-m" target="_blank" rel="noopener noreferrer" class="glass-card social-box">
+                                <i class="fab fa-github" aria-hidden="true"></i><span>GitHub</span>
+                            </a>
                         </div>
                     </div>
-                </div>
 
-                <!-- Contact Form Container -->
-                <div class="contact-form-container">
-                    <h2>Send a Message</h2>
-                    <p class="section-subtitle">Fill out the form below, and I'll respond as soon as possible.</p>
-                    
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <input type="text" id="formName" required placeholder=" ">
-                            <label for="formName"><i class="far fa-user"></i> Full Name</label>
-                        </div>
-
-                        <div class="form-group">
-                            <input type="email" id="formEmail" required placeholder=" ">
-                            <label for="formEmail"><i class="far fa-envelope"></i> Email Address</label>
-                        </div>
-
-                        <div class="form-group">
-                            <input type="text" id="formSubject" required placeholder=" ">
-                            <label for="formSubject"><i class="far fa-bookmark"></i> Subject</label>
-                        </div>
-
-                        <div class="form-group">
-                            <textarea id="formMessage" rows="5" required placeholder=" "></textarea>
-                            <label for="formMessage"><i class="far fa-comment-dots"></i> Write your message here...</label>
-                        </div>
-
-                        <!-- Contact Method Selection -->
-                        <div class="contact-method-group">
-                            <span class="method-label"><i class="fas fa-paper-plane"></i> Choose how to send this message:</span>
-                            <div class="method-options">
-                                <label class="method-card">
-                                    <input type="radio" name="contactMethod" value="email" checked>
-                                    <div class="method-card-content">
-                                        <i class="far fa-envelope" style="color: #6366f1;"></i>
-                                        <span>Email</span>
-                                    </div>
-                                </label>
-
-                                <label class="method-card">
-                                    <input type="radio" name="contactMethod" value="whatsapp">
-                                    <div class="method-card-content">
-                                        <i class="fab fa-whatsapp" style="color: #25d366;"></i>
-                                        <span>WhatsApp</span>
-                                    </div>
-                                </label>
-                                
-                                <label class="method-card">
-                                    <input type="radio" name="contactMethod" value="linkedin">
-                                    <div class="method-card-content">
-                                        <i class="fab fa-linkedin-in" style="color: #0077b5;"></i>
-                                        <span>LinkedIn</span>
-                                    </div>
-                                </label>
+                    <div class="glass-card contact-form-card">
+                        <h2>Send a Message</h2>
+                        <p class="form-sub">Fill out the form below and it will be delivered directly to my inbox.</p>
+                        <form id="contactForm" class="contact-form" novalidate>
+                            <div class="form-row">
+                                <div class="field-group">
+                                    <label for="formName">Full Name</label>
+                                    <input type="text" id="formName" name="name" placeholder="Your full name" required>
+                                </div>
+                                <div class="field-group">
+                                    <label for="formEmail">Email Address</label>
+                                    <input type="email" id="formEmail" name="email" placeholder="you@company.com" required>
+                                </div>
                             </div>
-                        </div>
-
-                        <button type="submit" class="btn send-btn">
-                            <span>Send Message</span> <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </form>
+                            <div class="field-group">
+                                <label for="formSubject">Subject</label>
+                                <input type="text" id="formSubject" name="subject" placeholder="Hiring Opportunity / Role Discussion" required>
+                            </div>
+                            <div class="field-group">
+                                <label for="formMessage">Message</label>
+                                <textarea id="formMessage" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                            </div>
+                            <input type="hidden" name="_subject" value="New Portfolio Inquiry - DHANUSH.DEV">
+                            <input type="hidden" name="_captcha" value="false">
+                            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                            <div class="form-submit-row">
+                                <button type="submit" class="btn btn-primary send-btn">
+                                    <i class="fas fa-paper-plane" aria-hidden="true"></i> <span>Send Message</span>
+                                </button>
+                                <a href="https://wa.me/918637431104" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
+                                </a>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <p>© 2026 Dhanush Kumar M. All Rights Reserved.</p>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><span class="logo-dot"></span>DHANUSH<span class="logo-accent">.DEV</span></a>
+                <p>&copy; 2026 Dhanush Kumar M &bull; Bengaluru, India</p>
+            </div>
             <div class="footer-socials">
-                <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/Dhanush-kumar-m" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/dhanush-kumar-m-b19877295" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://github.com/Dhanush-kumar-m" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 <a href="mailto:kumardhanush6494@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
     <script src="script.js"></script>
 </body>
 </html>
