@@ -486,9 +486,17 @@ function initConstellationBackground() {
                 d.y = Math.max(0, Math.min(height, d.y));
             }
 
-            // Crisp glowing moving pointer dot
+            // Soft ambient halo glow behind moving pointer dot (fast GPU-friendly double arc)
+            const dotColor = isDark ? paletteDark[d.colorIdx] : paletteLight[d.colorIdx];
+            ctx.globalAlpha = isDark ? 0.18 : 0.1;
+            ctx.fillStyle = dotColor;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r * 3.1, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Crisp core moving pointer dot
             ctx.globalAlpha = isDark ? 0.92 : 0.65;
-            ctx.fillStyle = isDark ? paletteDark[d.colorIdx] : paletteLight[d.colorIdx];
+            ctx.fillStyle = dotColor;
             ctx.beginPath();
             ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
             ctx.fill();

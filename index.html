@@ -71,12 +71,16 @@
 </head>
 <body class="dark">
 
-    <!-- Subtle Futuristic Grid & Radial Aurora Backdrop -->
+    <!-- Fixed Ambient Background: 4 Floating Gradient Orbs + Subtle Grid + Moving Pointers -->
     <div class="bg-stage" id="bgStage" aria-hidden="true">
         <div class="bg-base"></div>
+        <div class="floating-orbs" aria-hidden="true">
+            <span class="orb orb-1"></span>
+            <span class="orb orb-2"></span>
+            <span class="orb orb-3"></span>
+            <span class="orb orb-4"></span>
+        </div>
         <div class="bg-grid"></div>
-        <div class="bg-aurora bg-aurora-blue"></div>
-        <div class="bg-aurora bg-aurora-purple"></div>
     </div>
     <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
     <canvas id="particleCanvas" aria-hidden="true"></canvas>
