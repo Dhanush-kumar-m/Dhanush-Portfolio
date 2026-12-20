@@ -1,5 +1,5 @@
 /* =====================================================
-   DHANUSH.DEV — INTERACTIVITY & RECRUITER UX
+   DHANUSH KUMAR M — INTERACTIVITY & RECRUITER UX
    ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -411,23 +411,48 @@ function initMouseGlow() {
 }
 
 /* =====================================================
-   12. SUBTLE CONSTELLATION PARTICLES (BLUE / PURPLE)
+   12. INTERACTIVE MOVING POINTERS CONSTELLATION
+   (Works on all laptops + connects smoothly to mouse cursor)
    ===================================================== */
 function initConstellationBackground() {
     const canvas = document.getElementById("particleCanvas");
     if (!canvas) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const supportsHover = window.matchMedia("(hover: hover)").matches;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = window.innerWidth;
     let height = window.innerHeight;
     let dots = [];
     let animId = null;
+    const cursor = { x: null, y: null };
 
-    const setup = () => {
+    const paletteDark = ["#60A5FA", "#3B82F6", "#A78BFA", "#8B5CF6"];
+    const paletteLight = ["#2563EB", "#3B82F6", "#7C3AED", "#6366F1"];
+
+    const createDots = () => {
+        const isMobile = width < 768;
+        const count = isMobile ? 26 : Math.min(68, Math.max(42, Math.floor((width * height) / 21000)));
+        const speed = prefersReduced ? 0.32 : (isMobile ? 0.55 : 0.78);
+        dots = Array.from({ length: count }, (_, i) => {
+            const vx = (Math.random() - 0.5) * speed * 2;
+            const vy = (Math.random() - 0.5) * speed * 2;
+            return {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: Math.abs(vx) < 0.22 ? (vx < 0 ? -0.35 : 0.35) : vx,
+                vy: Math.abs(vy) < 0.22 ? (vy < 0 ? -0.35 : 0.35) : vy,
+                r: Math.random() * 1.5 + 1.8,
+                colorIdx: i % 4
+            };
+        });
+    };
+
+    const resize = (recreate = false) => {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const prevW = width;
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = Math.floor(width * dpr);
@@ -435,48 +460,73 @@ function initConstellationBackground() {
         canvas.style.width = `${width}px`;
         canvas.style.height = `${height}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-        const count = width < 768 ? 18 : 36;
-        dots = Array.from({ length: count }, (_, i) => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.45,
-            vy: (Math.random() - 0.5) * 0.45,
-            r: Math.random() * 1.4 + 1.2,
-            purple: i % 2 === 1
-        }));
+        if (recreate || Math.abs(width - prevW) > 40) {
+            createDots();
+        }
     };
 
     const draw = () => {
         ctx.clearRect(0, 0, width, height);
         const isDark = document.body.classList.contains("dark");
-        const maxDist = 140;
+        const isMobile = width < 768;
+        const maxDist = isMobile ? 120 : 165;
+        const maxDistSq = maxDist * maxDist;
 
         for (let i = 0; i < dots.length; i++) {
             const d = dots[i];
             d.x += d.vx;
             d.y += d.vy;
-            if (d.x < 0 || d.x > width) d.vx *= -1;
-            if (d.y < 0 || d.y > height) d.vy *= -1;
 
-            ctx.globalAlpha = isDark ? 0.55 : 0.3;
-            ctx.fillStyle = d.purple ? "#8B5CF6" : "#3B82F6";
+            if (d.x <= 0 || d.x >= width) {
+                d.vx *= -1;
+                d.x = Math.max(0, Math.min(width, d.x));
+            }
+            if (d.y <= 0 || d.y >= height) {
+                d.vy *= -1;
+                d.y = Math.max(0, Math.min(height, d.y));
+            }
+
+            // Crisp glowing moving pointer dot
+            ctx.globalAlpha = isDark ? 0.92 : 0.65;
+            ctx.fillStyle = isDark ? paletteDark[d.colorIdx] : paletteLight[d.colorIdx];
             ctx.beginPath();
             ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
             ctx.fill();
 
+            // Connect nearby moving pointers
             for (let j = i + 1; j < dots.length; j++) {
                 const o = dots[j];
                 const dx = d.x - o.x;
                 const dy = d.y - o.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist < maxDist) {
-                    ctx.globalAlpha = (1 - dist / maxDist) * (isDark ? 0.18 : 0.1);
-                    ctx.strokeStyle = d.purple ? "#8B5CF6" : "#3B82F6";
-                    ctx.lineWidth = 0.8;
+                const distSq = dx * dx + dy * dy;
+                if (distSq < maxDistSq) {
+                    const ratio = 1 - Math.sqrt(distSq) / maxDist;
+                    ctx.globalAlpha = ratio * (isDark ? 0.36 : 0.22);
+                    ctx.strokeStyle = d.colorIdx >= 2
+                        ? (isDark ? "#A78BFA" : "#7C3AED")
+                        : (isDark ? "#60A5FA" : "#2563EB");
+                    ctx.lineWidth = 1;
                     ctx.beginPath();
                     ctx.moveTo(d.x, d.y);
                     ctx.lineTo(o.x, o.y);
+                    ctx.stroke();
+                }
+            }
+
+            // Connect moving pointers to the laptop mouse cursor
+            if (supportsHover && !isMobile && cursor.x !== null && cursor.y !== null) {
+                const cdx = d.x - cursor.x;
+                const cdy = d.y - cursor.y;
+                const cDistSq = cdx * cdx + cdy * cdy;
+                const cMax = 195;
+                if (cDistSq < cMax * cMax) {
+                    const ratio = 1 - Math.sqrt(cDistSq) / cMax;
+                    ctx.globalAlpha = ratio * (isDark ? 0.6 : 0.38);
+                    ctx.strokeStyle = isDark ? "#60A5FA" : "#2563EB";
+                    ctx.lineWidth = 1.15;
+                    ctx.beginPath();
+                    ctx.moveTo(d.x, d.y);
+                    ctx.lineTo(cursor.x, cursor.y);
                     ctx.stroke();
                 }
             }
@@ -485,7 +535,18 @@ function initConstellationBackground() {
         animId = requestAnimationFrame(draw);
     };
 
-    window.addEventListener("resize", setup);
+    if (supportsHover) {
+        window.addEventListener("mousemove", (e) => {
+            cursor.x = e.clientX;
+            cursor.y = e.clientY;
+        }, { passive: true });
+        window.addEventListener("mouseleave", () => {
+            cursor.x = null;
+            cursor.y = null;
+        });
+    }
+
+    window.addEventListener("resize", () => resize(false));
     document.addEventListener("visibilitychange", () => {
         if (document.hidden && animId !== null) {
             cancelAnimationFrame(animId);
@@ -495,6 +556,6 @@ function initConstellationBackground() {
         }
     });
 
-    setup();
+    resize(true);
     draw();
 }
